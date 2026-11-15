@@ -1,0 +1,6 @@
+synset	segment_index	start	end	surface	lemma	pos
+00000001-n	0	2	7	thing	thing	n
+00000002-v	0	23	26	dog	dog	n
+00000003-n	0	3	9	animal	animal	n
+00000003-n	0	15	20	barks	bark	v
+00000008-n	0	16	22	animal	animal	n

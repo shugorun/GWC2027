@@ -1,0 +1,17 @@
+# How to cite this code. GitHub shows it as "Cite this repository".
+# When the paper is out, add it under preferred-citation.
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "Code for A Preservation Index for Comparing Grounding Structure across Wordnets and Dictionaries"
+abstract: >-
+  Builds the definition graphs of the Princeton WordNet 3.0, the Japanese
+  WordNet 1.1 and the English Wiktionary, estimates the grounding
+  probability of every headword, and compares the dictionaries with the
+  preservation index.
+authors:
+  - family-names: Kawasaki
+    given-names: Shugo
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/shugorun/GWC2027"

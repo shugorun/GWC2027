@@ -1,0 +1,7 @@
+# Keep LF line endings in every checkout, on Windows too, so files and
+# test data are byte-identical on every machine.
+* text=auto eol=lf
+
+# The sample graphs keep their CRLF line ends byte for byte: the tests
+# compare their bytes and their SHA-256 in graph.json.
+tests/graph_sample/** -text

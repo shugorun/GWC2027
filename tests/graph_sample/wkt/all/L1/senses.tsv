@@ -1,0 +1,9 @@
+lemma	pos	synset
+animal	n	00000001-n
+dog	n	00000003-n
+dog	n	00000004-n
+hot_dog	n	00000005-n
+puppy	n	00000006-n
+sausage	n	00000007-n
+thing	n	00000008-n
+bark	v	00000002-v

@@ -1,0 +1,33 @@
+# Check formatting, lint, types and tests on Linux and Windows for each push
+# and pull request. data/raw is not here, so the tests marked needs_data are
+# skipped.
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install the locked environment
+        run: uv sync --frozen
+      - name: Format
+        run: uv run --no-sync ruff format --check
+      - name: Lint
+        run: uv run --no-sync ruff check
+      - name: Types
+        run: uv run --no-sync mypy
+      - name: Tests
+        run: uv run --no-sync pytest -q -p no:cacheprovider

@@ -1,0 +1,22 @@
+# Raw dictionaries, corpora and models: large, not ours to redistribute, and
+# downloadable again. Their sources, versions and SHA256 are in
+# docs/data_sources.md.
+/data/raw/
+
+# Generated graphs and results: rebuilt from data/raw and the code.
+/data/processed/
+/data/results/
+
+# The Python environment: rebuilt from uv.lock with `uv sync`.
+/.venv/
+__pycache__/
+*.pyc
+
+# Caches and reports of the development tools. The scripts that tests
+# start as subprocesses each write a .coverage.<host>.pid<n>... file while
+# the tests run.
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*

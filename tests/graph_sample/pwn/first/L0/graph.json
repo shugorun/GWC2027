@@ -1,0 +1,27 @@
+{
+  "files": {
+    "edges.tsv": {
+      "rows": 21,
+      "sha256": "aa0f50ff5adc5320a2ec2787766e2147b5db11b6d95a05ab31039a30a6b311bd"
+    },
+    "mentions.tsv": {
+      "rows": 19,
+      "sha256": "8f1283f65eb2bfc833acf371bf0cf847046d00a9ae6e134f1586c05f19744de2"
+    },
+    "nodes.tsv": {
+      "rows": 14,
+      "sha256": "206176c930839bacea9b8b73721ce2d4b2bfe33074b8d22515c15ad7062cab69"
+    },
+    "segments.tsv": {
+      "rows": 15,
+      "sha256": "d5c5c925cde3d69bd158f80aa581eeba17c6343b942c600c2532a06d9b153299"
+    },
+    "senses.tsv": {
+      "rows": 14,
+      "sha256": "abd2911dcdb0c9cb48ed9c38b5753ae5b305a013e567b4d557b38f4aa22bcd08"
+    }
+  },
+  "format_version": 1,
+  "graph": "pwn/first/L0",
+  "run_record": null
+}

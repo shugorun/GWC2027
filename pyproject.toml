@@ -1,0 +1,185 @@
+[project]
+name = "defgraph"
+version = "1.0.0"
+description = "Definition graphs of PWN, the Japanese WordNet and Wiktionary, their grounding probabilities, and the preservation index that compares them"
+authors = [{ name = "Shugo Kawasaki" }]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "networkx==3.6.1",
+    "numba==0.68.0",
+    "numpy==2.5.3",
+    "ortools==9.15.6755",
+    "stanza==1.14.0",
+    "sudachidict-full==20260723",
+    "sudachipy==0.6.11",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.12,<0.12"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "codespell>=2.4.3",
+    "mypy>=2.3.1",
+    "pre-commit>=4.6.2",
+    "pydoclint>=0.10.1",
+    "pytest==9.1.1",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.16.9",
+    "types-networkx>=3.6.1.20260911",
+]
+
+[tool.uv]
+# Keep the indirect dependencies at the versions that the results so far
+# were computed with (the environment of 2026-09-13 to 2026-09-25).
+constraint-dependencies = [
+    "charset-normalizer==3.5.1",
+    "emoji==2.15.0",
+    "filelock==3.32.6",
+    "fsspec==2026.7.0",
+    "huggingface-hub==1.31.0",
+    "idna==3.19",
+    "pandas==3.0.5",
+    "platformdirs==4.11.8",
+    "regex==2026.9.10",
+    "torch==2.14.0",
+    "urllib3==2.7.0",
+]
+
+# Stanza needs torch. The locked environment runs it on the CPU: on Linux,
+# the torch on PyPI is the CUDA build, which brings several GB of GPU
+# libraries, so Linux takes the CPU build from PyTorch's own index instead.
+# Windows and macOS take torch from PyPI, where it has no CUDA. Only the
+# Wiktionary analysis ran on a GPU, in the environment docs/wiktionary.md
+# §6 describes.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# Preview rules are used only when listed by name below.
+preview = true
+explicit-preview-rules = true
+select = [
+    "E", "W", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "RET", "ARG", "PTH",
+    "C90", "ANN", "D", "T20", "BLE", "ERA", "RUF", "PGH", "FBT", "DTZ", "TID251",
+    "S101",     # assert outside tests (python -O removes it)
+    "S110",     # try-except-pass
+    "S112",     # try-except-continue
+    "PLR0911",  # too many return statements
+    "PLR0912",  # too many branches
+    "PLR0913",  # too many arguments
+    "PLR0914",  # too many local variables
+    "PLR0915",  # too many statements
+    "PLR0916",  # too many boolean expressions in one condition
+    "PLR0917",  # too many positional arguments
+    "PLR1702",  # too deeply nested blocks
+    "PLR2004",  # magic value in a comparison
+    "PLC0415",  # import inside a function
+    "PLC2401",  # non-ASCII name
+    "PLW1514",  # open() without an encoding
+    "RUF069",   # == between floats
+]
+ignore = [
+    "SIM105",  # it suggests contextlib.suppress, which is banned below
+]
+
+[tool.ruff.lint.per-file-ignores]
+# pytest checks with assert, a test's name says what it checks, and expected
+# values are written out as literals on purpose.
+"tests/**" = ["S101", "D103", "PLR2004", "ANN"]
+# The one module that wraps Sudachi and Stanza (see banned-api below); their
+# objects carry no types, so they are passed around as Any there.
+"src/defgraph/build_graph/analysis.py" = ["TID251", "ANN401"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 5
+max-positional-args = 5
+max-branches = 12
+max-statements = 50
+max-returns = 6
+max-locals = 15
+max-nested-blocks = 3
+max-bool-expr = 3
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.isort]
+known-first-party = ["defgraph"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"random.choice".msg = "Use a random.Random(seed) passed in as an argument."
+"random.choices".msg = "Use a random.Random(seed) passed in as an argument."
+"random.randint".msg = "Use a random.Random(seed) passed in as an argument."
+"random.random".msg = "Use a random.Random(seed) passed in as an argument."
+"random.sample".msg = "Use a random.Random(seed) passed in as an argument."
+"random.seed".msg = "Do not seed the global random state; pass a random.Random(seed)."
+"random.shuffle".msg = "Use a random.Random(seed) passed in as an argument."
+"random.uniform".msg = "Use a random.Random(seed) passed in as an argument."
+"typing.TypeVar".msg = "No generics: write the concrete types."
+"typing.Generic".msg = "No generics: write the concrete types."
+"typing.Protocol".msg = "No generics: write the concrete types."
+"functools.reduce".msg = "Write a for loop."
+"contextlib.suppress".msg = "Do not hide errors; handle them or let them raise."
+"stanza".msg = "Import Stanza only in the one module that wraps it (allowed there by a per-file ignore)."
+"sudachipy".msg = "Import Sudachi only in the one module that wraps it (allowed there by a per-file ignore)."
+
+[tool.mypy]
+strict = true
+files = ["src", "scripts"]
+enable_error_code = ["ignore-without-code"]
+
+[[tool.mypy.overrides]]
+# Neither ships type information; each is used only in the one module that
+# wraps it, which gives typed results to the rest of the code.
+module = ["stanza", "stanza.*", "sudachipy", "sudachipy.*"]
+ignore_missing_imports = true
+
+[tool.pydoclint]
+style = "numpy"
+# Types are written in the signature only, not again in the docstring.
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-yield-types = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--cov", "--cov-report=term-missing:skip-covered"]
+markers = [
+    "needs_data: reads dictionaries or models under data/raw; skipped where they are missing",
+]
+filterwarnings = [
+    "error",
+    # Raised while importing compiled OR-Tools code, not by this code.
+    "ignore:Bitwise inversion '~' on bool is deprecated:DeprecationWarning",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["defgraph"]
+# Also count code run by the scripts that tests start as subprocesses.
+patch = ["subprocess"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.codespell]
+skip = "uv.lock,*.tsv,.venv,data"
+# ast.NotIn is a name in Python's syntax tree, not a misspelling.
+ignore-words-list = "notin"
