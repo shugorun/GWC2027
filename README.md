@@ -49,10 +49,10 @@ derived from PWN and JWN also stay under their own licenses.
 
 | Archive | Contents |
 |---|---|
-| `graphs.zip` | Every graph that the preprocessing builds, under `data/processed/<dictionary>/<sense selection>/<L0 or L1>/`: the four of the paper (`pwn/shared/L1`, `pwn/all/L1`, `jwn/all/L1` and `wkt/pwn_shared/L1`) and the twelve others of [docs/preprocessing.md](docs/preprocessing.md) and [docs/wiktionary.md](docs/wiktionary.md). Each holds its headwords, edges, senses, definitions and the mentions that make each edge, and the counts of its preprocessing; `data/results/build_graph/wkt/titles.tsv` names the Wiktionary page of every Wiktionary sense |
+| `graphs.zip` | Every graph that the preprocessing builds, under `data/processed/<dictionary>/<sense selection>/<L0 or L1>/`: the four of the paper (`pwn/shared/L1`, `pwn/all/L1`, `jwn/all/L1` and `wkt/pwn_shared/L1`) and the twelve others of [docs/preprocessing.md](docs/preprocessing.md) and [docs/wiktionary.md](docs/wiktionary.md). Each holds its headwords, edges, senses, definitions and the mentions that make each edge, and the counts of its preprocessing are under `data/results/build_graph/<graph>/`; `data/results/build_graph/wkt/titles.tsv` names the Wiktionary page of every Wiktionary sense |
 | `analysis.zip` | The analysis of every definition of PWN, JWN and Wiktionary: its tokens, with their base forms, tags, heads and relations. With it, `scripts/graphs/02_build_graph.py` and `scripts/graphs/03_build_wiktionary_graphs.py` build the graphs without running the analyzers, but they still read the dictionaries in `data/raw/`; for Wiktionary that is the dump of 2026-09-02, which kaikki.org no longer offers |
-| `results.zip` | The Kernel, the Core and the strongly connected components of every graph, the grounding probability of every headword, the comparison with minimum grounding sets, and the comparisons of the dictionaries |
-| `grounding_snapshots.zip` | The grounding sets drawn in the largest strongly connected component of each graph, which the comparisons read |
+| `results.zip` | The Kernel, the Core and the strongly connected components of every graph, the grounding probability of every headword of the four graphs of the paper, the comparison with minimum grounding sets, and the comparisons of the dictionaries |
+| `grounding_snapshots.zip` | The grounding sets drawn in the largest strongly connected component of each of the four graphs of the paper, which the comparisons read |
 
 Unzipped at the root of a checkout, each archive puts its files under
 `data/`, where the scripts read them, with its license notices in
