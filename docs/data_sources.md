@@ -1,8 +1,10 @@
 # Data sources
 
 Where each resource came from, its version and its checksums. None of
-them is redistributed in this repository: download each into the place
-given under **Stored as**, below `data/raw/`, which git does not track.
+them is in this repository: download each into the place given under
+**Stored as**, below `data/raw/`, which git does not track. The data
+published with the paper (README, Data) hold the definitions of PWN, JWN
+and Wiktionary, under the terms given below.
 When downloading a resource again, check that its SHA256 matches the one
 recorded here before using it.
 
@@ -27,7 +29,7 @@ The scripts write everything they build from these resources under
 - **SHA256 (wnjpn.db)**: `a8e749c4a356bf93d0b5de505bca8b21e13746f5728f76819728e8b4c3305a12`
 - **Tables**: `word`, `sense`, `synset`, `synset_def`, `synset_ex`, `synlink`, `variant`, `ancestor`, `xlink`, `link_def`, `pos_def`
 - **Counts checked**: `word` 249,121 rows (jpn 93,834 / eng 155,287, the same as the official release notes), `synset` 117,659, `synset_def` 389,913
-- **License**: the NICT WordNet-Japan license (full text kept in `data/raw/jwn/LICENSE.txt`). Changing and redistributing it is allowed free of charge, commercial use included, on condition that the copyright notice and license text stay in every copy and that NICT's name is not used for promotion. This repository does not redistribute it; it is kept locally only.
+- **License**: the NICT WordNet-Japan license (full text kept in `data/raw/jwn/LICENSE.txt`). Changing and redistributing it is allowed free of charge, commercial use included, on condition that the copyright notice and license text stay in every copy and that NICT's name is not used for promotion. The copyright notice that the license asks to keep ("Japanese WordNet Copyright 2009-2011 by the National Institute of Information and Communications Technology (NICT); 2012-2015 by Francis Bond; 2016-2017 Francis Bond, Takayuki Kuribayashi. All rights reserved.") is in the LICENSE of the v1.1 tag, https://github.com/bond-lab/wnja/blob/v1.1/LICENSE, but not in the later copy kept in `data/raw/jwn/LICENSE.txt`, so the published data carry the v1.1 one.
 
 ## PWN (Princeton WordNet) 3.0
 
@@ -44,7 +46,7 @@ The scripts write everything they build from these resources under
   - **SHA256 (verb.exc)**: `dbbcf9a601b2d77e934e413b91d90e88ec7f933a8b77cfc00602a923b891b42c` (2,401 lines)
   - **SHA256 (adj.exc)**: `8824cc24bbedd797b9702316b27f07cd4c2b76b629539f0a1276f03926758016` (1,490 lines)
   - **SHA256 (adv.exc)**: `e7291461b629abfe63301bbe1998cee09fd575ed7107abd7ea9763adb05bf0a8` (7 lines)
-- **License**: the Princeton WordNet license (full text kept in `data/raw/pwn/LICENSE.txt`; the same text is also at the top of every data file). Worded like the NICT license of JWN: changing and redistributing it is allowed free of charge, on condition that the copyright notice stays and Princeton's name is not used for promotion. This repository does not redistribute it; it is kept locally only.
+- **License**: the Princeton WordNet license (full text kept in `data/raw/pwn/LICENSE.txt`; the same text is also at the top of every data file). Worded like the NICT license of JWN: changing and redistributing it is allowed free of charge, on condition that the copyright notice stays and Princeton's name is not used for promotion.
 - **Checked against the copy inside JWN (`wnjpn.db`, src='eng30')**: for the synset offsets `07125096` (expletive) and `14123044` (measles), the gloss of the official WNdb-3.0 is identical to the English gloss in `wnjpn.db`. The `synset` table of `wnjpn.db` also has 117,659 rows with `src='eng30'`, the same as the official PWN 3.0 statistics (117,659 synsets, 155,287 words, 206,941 senses). So NICT's redistribution shows no change of content. The official Princeton release is taken as correct for synset IDs, PWN lemmas and senses.
 - **Definitions read from `wnjpn.db`**: besides one English `synset_def` row per synset that holds the whole gloss, NICT stored the parts of each gloss's definition (usage examples, labels and notes removed), one per row, numbered by `sid`; the Japanese rows translate them row by row. These English rows are the PWN segments. `wnjpn.db` holds at most nine such rows per synset (`sid` 0-8), so 13 synsets lose 27 trailing segments. The WNDB gloss is read to tell, among the two English rows numbered 0, the one that holds the whole gloss.
 
@@ -56,7 +58,7 @@ The scripts write everything they build from these resources under
 - **Stored as**: `data/raw/wkt/raw-wiktextract-data.jsonl.gz` (compressed, as downloaded, 2,981,058,381 bytes; it is read compressed and never unpacked)
 - **SHA256**: `3dac8a09e57827bef493e2e6b552fe917bf3b1fc55dee05c4e4a3702aff5dbdb`
 - **Updates**: the file at that address is replaced about once a week, so a later download gives other data. Check the SHA256 above before using a copy.
-- **License**: Wiktionary's text is under the Creative Commons Attribution-ShareAlike License (CC BY-SA 4.0) and the GNU Free Documentation License; the extracted data carry the same terms. This repository does not redistribute it; it is kept locally only.
+- **License**: Wiktionary's text is under the Creative Commons Attribution-ShareAlike License (CC BY-SA 4.0) and the GNU Free Documentation License; the extracted data carry the same terms. The published data reuse the definitions under CC BY-SA 4.0 and name the page of each one (`titles.tsv`, docs/wiktionary.md §5), whose history lists its authors.
 
 ---
 
@@ -79,7 +81,7 @@ installed into `.venv/` (ignored by git, rebuilt with `uv sync`).
 - **SHA256 (zip)**: `fc87525a4c7639ea46d81a3e4e3976853240ec07e3db3991190c920a02efe107`
 - **SHA256 (system_full.dic)**: `8f57318aa7e983da7eff1a9c10b733221e6428622faaee78526e0e33f30734de`
 - **Checked after installation**: the SHA256 of `sudachidict_full/resources/system.dic` in `.venv` is identical to the separately downloaded file above (nothing changed or broken)
-- **License**: Apache License 2.0 (full text kept in `data/raw/sudachi/sudachi-dictionary-20260723/LICENSE-2.0.txt`). Changing and redistributing it are both allowed; this repository does not redistribute it and keeps it locally only.
+- **License**: Apache License 2.0 (full text kept in `data/raw/sudachi/sudachi-dictionary-20260723/LICENSE-2.0.txt`). Changing and redistributing it are both allowed.
 - **Trial**: 「国立国語研究所で自然言語処理の研究をしている」 analyzed in split modes A, B and C gives the expected difference in granularity (for example 「国立国語研究所」 is one token in mode C and four, 「国立」「国語」「研究」「所」, in mode A).
 
 ## Stanza (English and Japanese)
@@ -111,7 +113,7 @@ installed into `.venv/` (ignored by git, rebuilt with `uv sync`).
 | `ja/forward_charlm/conll17.pt` | `f973dfb794ce283b3a95c4e375bbe0977b1430e2169ceb51490111c07ae80706` |
 | `ja/backward_charlm/conll17.pt` | `023c2a012026acd8206c1bf135ac0fb50d7e816b5707ecd896cee8115c355761` |
 
-- **License**: Stanza is under the [Apache License 2.0](https://github.com/stanfordnlp/stanza/blob/main/LICENSE). Each model comes from the treebanks it was trained on (Universal Dependencies and others), mostly under CC BY-SA licenses. Not redistributed; kept locally only.
+- **License**: Stanza is under the [Apache License 2.0](https://github.com/stanfordnlp/stanza/blob/main/LICENSE). Each model comes from the treebanks it was trained on (Universal Dependencies and others), mostly under CC BY-SA licenses.
 - **Trial**: "A dog is a domesticated carnivorous mammal that typically has a long snout." gives the expected lemmas and parts of speech, such as `is` -> lemma `be` / AUX and `domesticated` -> lemma `domesticate` / VERB.
 
 # Procedures followed

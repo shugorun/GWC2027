@@ -41,6 +41,22 @@ Every script explains its options with `--help`. The scripts write the
 graphs under `data/processed/` and every result under `data/results/`.
 The code is in `src/defgraph/`, and the tests are in `tests/`.
 
+## Data
+
+The files that the scripts made for the paper are published on Zenodo,
+https://doi.org/ZENODO_DOI, under CC BY-SA 4.0; the parts derived from PWN
+and JWN also stay under their own licenses.
+
+| Archive | Contents |
+|---|---|
+| `graphs.zip` | The four graphs of the paper (`pwn/shared/L1`, `pwn/all/L1`, `jwn/all/L1` and `wkt/pwn_shared/L1`): headwords, edges, senses, definitions and the mentions that make each edge |
+| `analysis.zip` | The analysis of every definition of PWN, JWN and Wiktionary, from which `scripts/graphs/02_build_graph.py` and `scripts/graphs/03_build_wiktionary_graphs.py` build every graph without running the analyzers |
+| `results.zip` | The strongly connected components, the grounding probability of every headword, the comparison with minimum grounding sets, and the comparisons of the dictionaries |
+| `grounding_snapshots.zip` | The grounding sets drawn in the largest strongly connected component of each graph, which the comparisons read |
+
+Each archive unpacks into `data/`, where the scripts read it, so a step
+can be run on the files of the steps before it without running them.
+
 ## Reproducing the results
 
 The scripts run folder by folder, `graphs`, `grounding` and then
@@ -52,7 +68,10 @@ seeded from the main seed 326616542. On a desktop computer the analysis of
 the definitions of PWN and JWN took about an hour and a half, that of
 Wiktionary two hours on a GPU ([docs/wiktionary.md](docs/wiktionary.md)
 §6), the grounding probabilities about seven hours with the chains run in
-parallel, and the comparisons about six hours.
+parallel, and the comparisons about six hours. kaikki.org replaces its
+Wiktionary dump about once a week, so the dump of 2026-09-02 that the
+Wiktionary graphs were built from is no longer offered there; `graphs.zip`
+holds those graphs.
 
 Next to its results, each script writes `<script>.run.json`, named
 without the step number (`02_build_graph.py` writes `build_graph.run.json`):
