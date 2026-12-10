@@ -15,7 +15,7 @@ the snapshot files and partial files of an earlier run in that folder are
 deleted, and their number is logged.
 
 Example, with the main seed of the paper's runs (one line):
-    uv run python scripts/estimate_grounding_shares.py --graph jwn/all/L1
+    uv run python scripts/grounding/01_estimate_grounding_shares.py --graph jwn/all/L1
     --size-penalty 8 --seed 326616542
 """
 

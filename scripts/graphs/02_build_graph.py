@@ -1,7 +1,7 @@
 """Build the ten definition graphs from the dictionaries and the stored analysis.
 
 Reads the senses and segments of both dictionaries (docs/preprocessing.md
-§2) and the analysis that scripts/analyze_definitions.py stored, finds the
+§2) and the analysis that scripts/graphs/01_analyze_definitions.py stored, finds the
 mentions at L0 and L1 (§5, §6), and puts together the ten graphs of
 docs/graph_format.md §5. Every graph is checked on its own and against
 the others before any is written. Each graph folder then gets its five
@@ -11,7 +11,7 @@ go to <results dir>/build_graph/<graph>/ with a run record of their own
 the stored analysis, and copy the inputs of the analysis run records.
 
 Example:
-    uv run python scripts/build_graph.py
+    uv run python scripts/graphs/02_build_graph.py
 """
 
 from __future__ import annotations

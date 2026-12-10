@@ -1,4 +1,4 @@
-"""Tests for grounding/summary.py, summary_io.py and scripts/summarize_grounding_run.py.
+"""Tests for grounding/summary.py, summary_io.py and 02_summarize_grounding_run.py.
 
 A run is written here by hand: two attempts, of which only the second
 counts, with three snapshots of two chains, three Core nodes and two
@@ -28,7 +28,7 @@ from defgraph.grounding.summary_io import (
 )
 
 REPOSITORY = Path(__file__).resolve().parent.parent
-SCRIPT = REPOSITORY / "scripts" / "summarize_grounding_run.py"
+SCRIPT = REPOSITORY / "scripts" / "grounding" / "02_summarize_grounding_run.py"
 # Attempt 1 was flagged and repeated: its sets of 100 nodes must not count.
 # Attempt 2: chain 0 has sets of 10 and 12 nodes, chain 1 one of 11.
 SIZE_ROWS = [

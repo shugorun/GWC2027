@@ -11,17 +11,17 @@ preservation index (`normalized_preservation_index`), and the
 unnormalized preservation index P is the preservation index
 (`preservation_index`).
 
-| Step | Script | Writes, under `data/results/` |
-|---|---|---|
-| 1 | `compare_languages.py` | `comparison/<comparison>/<share>/analyses.tsv` (and `cell_rules/analyses.tsv`): the preservation index of each direction and analysis |
-| 2 | `compare_with_itself.py` | `comparison/self_comparison/<graph>/<share>/`: the self comparison of one graph, the divisor of P̃ |
-| 3 | `normalize_comparisons.py` | `comparison/normalized/<share>/normalized.tsv`: P̃ of every comparison and analysis |
-| 4 | `compare_differences.py` | `comparison/differences/<share>/`: differences of two comparisons from one source, their intervals, p-values and contributions |
-| 5 | `check_sense_range.py` | `comparison/sense_range_check/<share>/`: the check of the normalization |
-| 5 | `check_english_nodes.py` | `comparison/english_nodes_check/<share>/`: the comparisons with the English headwords of both dictionaries |
-| 5 | `measure_source_swap.py` | `comparison/source_swap/<share>/source_swap.tsv`: PWN's or Wiktionary's grounding shares against one target |
-| 6 | `describe_comparison_cells.py` | `comparison/<comparison>/<share>/cells/`: contributions by group and cell sizes |
-| – | `compare_mutual_pairs.py` | `mutual_pairs/jwn_pairs_kept.tsv`: the mutual pairs of JWN kept in PWN and in Wiktionary |
+| Script | Writes, under `data/results/` |
+|---|---|
+| `comparison/01_compare_languages.py` | `comparison/<comparison>/<share>/analyses.tsv` (and `cell_rules/analyses.tsv`): the preservation index of each direction and analysis |
+| `comparison/02_compare_with_itself.py` | `comparison/self_comparison/<graph>/<share>/`: the self comparison of one graph, the divisor of P̃ |
+| `comparison/03_normalize_comparisons.py` | `comparison/normalized/<share>/normalized.tsv`: P̃ of every comparison and analysis |
+| `comparison/04_compare_differences.py` | `comparison/differences/<share>/`: differences of two comparisons from one source, their intervals, p-values and contributions |
+| `comparison/05_check_sense_range.py` | `comparison/sense_range_check/<share>/`: the check of the normalization |
+| `comparison/06_check_english_nodes.py` | `comparison/english_nodes_check/<share>/`: the comparisons with the English headwords of both dictionaries |
+| `comparison/07_measure_source_swap.py` | `comparison/source_swap/<share>/source_swap.tsv`: PWN's or Wiktionary's grounding shares against one target |
+| `comparison/08_describe_comparison_cells.py` | `comparison/<comparison>/<share>/cells/`: contributions by group and cell sizes |
+| `comparison/09_compare_mutual_pairs.py` | `mutual_pairs/jwn_pairs_kept.tsv`: the mutual pairs of JWN kept in PWN and in Wiktionary |
 
 The columns of every file are described in the `*_io.py` modules of
 `src/defgraph/comparison/` and `src/defgraph/mutual_pairs/`.
@@ -111,7 +111,7 @@ bands. By the same headword the divisor is 1. As a check of the
 normalization, the index is also divided by the self comparison of the
 source graph; §7 compares the two.
 
-`normalize_comparisons.py` writes P̃ for every analysis of the
+`comparison/03_normalize_comparisons.py` writes P̃ for every analysis of the
 comparisons given, and for the cell rules of those that `--cell-rules`
 names. A named comparison must have its cell rules, an unnamed one must
 have none, and every name must be among the comparisons given, so that no
@@ -123,7 +123,7 @@ Four analyses change only the cells of the main analysis: the main cells
 in 3 bands, the degrees held in 5 bands, part of speech alone
 (`pos_only`), and one cell for all kept nodes (`no_cells`). They show how
 far an index, and a difference, depends on the cells (Appendices C.1 and
-E). `compare_languages.py --analyses cell_rules` runs them with 10,000
+E). `comparison/01_compare_languages.py --analyses cell_rules` runs them with 10,000
 shuffles and 1,000 resamples.
 
 ## 6. Differences of two comparisons from one source
@@ -171,7 +171,7 @@ JWN, both through the PWN synsets of the same headword
 
 ## 7. Checks of the normalization and of the English headwords
 
-`check_sense_range.py` (paper Appendix D, Table 7): from pwn/all/L1 to
+`comparison/05_check_sense_range.py` (paper Appendix D, Table 7): from pwn/all/L1 to
 pwn/shared/L1 the same headword needs no normalization, so the index
 through synsets divided by pwn/shared/L1's self comparison should come
 close to the index by the same headword, and closer than when divided by
@@ -184,7 +184,7 @@ with pwn/shared/L1's self comparison over the same nodes as well, and
 counts the nodes with senses outside the shared synsets and their
 grounding shares (outside_senses.tsv).
 
-`check_english_nodes.py` (paper Appendix E): wkt/pwn_shared/L1 holds only
+`comparison/06_check_english_nodes.py` (paper Appendix E): wkt/pwn_shared/L1 holds only
 some of the headwords of pwn/shared/L1, so a JWN node can have PWN
 translations Wiktionary lacks, and PWN has source nodes Wiktionary lacks.
 The check gives both English dictionaries the same English headwords,
@@ -197,7 +197,7 @@ two comparisons from each source are compared as in §6.
 
 ## 8. Contributions and cell sizes
 
-`describe_comparison_cells.py` (paper Appendices C.1 and C.2) sums, for
+`comparison/08_describe_comparison_cells.py` (paper Appendices C.1 and C.2) sums, for
 both directions and every analysis, the contributions of the kept source
 nodes by the strongly connected component they lie in (the Core, or
 another by its number of nodes: 2, 3-5, 6-50, 51+), by where their
@@ -208,7 +208,7 @@ grounding shares.
 
 ## 9. Source swap
 
-`measure_source_swap.py` (paper Table 4) compares, into one target graph,
+`comparison/07_measure_source_swap.py` (paper Table 4) compares, into one target graph,
 the grounding shares of pwn/shared/L1 with those of wkt/pwn_shared/L1,
 over their common source nodes. A Wiktionary node takes the PWN synsets
 of the same headword, so into jwn/all/L1 it has the translations of the
@@ -243,7 +243,7 @@ with the swap's cells.
 
 ## 10. Mutual pairs kept across the dictionaries
 
-`compare_mutual_pairs.py` (paper Section 7) asks whether two headwords
+`comparison/09_compare_mutual_pairs.py` (paper Section 7) asks whether two headwords
 that define each other in JWN also do so in PWN and in Wiktionary. It
 reads pwn/shared/L1, jwn/all/L1 and wkt/pwn_shared/L1, and first checks
 that the edges of PWN and JWN are those their mentions make, and that
@@ -264,23 +264,23 @@ which the pair makes alone; the Core; another component.
 
 The runs are made in this order, since later steps read what earlier ones
 write. Every script that takes them gets `--seed 326616542` and, unless
-stated, `--share penalty_8`; `normalize_comparisons.py` and
-`describe_comparison_cells.py` take no seed, and `compare_mutual_pairs.py`
+stated, `--share penalty_8`; `comparison/03_normalize_comparisons.py` and
+`comparison/08_describe_comparison_cells.py` take no seed, and `comparison/09_compare_mutual_pairs.py`
 takes neither option.
 
 | Result | Command |
 |---|---|
-| The comparisons (Sections 6 and 7, Table 8) | `compare_languages.py --comparison <comparison>` for each comparison of §1 |
-| The cell rules (Appendices C.1 and E) | `compare_languages.py --comparison <comparison> --analyses cell_rules` for main_comparison, wiktionary_jwn, wiktionary_shared and wiktionary_shared_synsets |
-| Size penalty 16 and the random-order share (Appendix E) | `compare_languages.py --comparison main_comparison --share penalty_16`, and `--share random_order` |
-| Self comparisons (Appendix D) | `compare_with_itself.py --graph <graph>` for pwn/shared/L1, jwn/all/L1, pwn/all/L1 and wkt/pwn_shared/L1, and with `--share penalty_16` and `--share random_order` for pwn/shared/L1 and jwn/all/L1 |
-| P̃ (Table 8, Appendix D) | `normalize_comparisons.py --cell-rules main_comparison wiktionary_jwn wiktionary_shared wiktionary_shared_synsets`, and `normalize_comparisons.py --share <share> --comparisons main_comparison --cell-rules` for penalty_16 and random_order |
-| Table 3, Table 5, Sections 6 and 7 | `compare_differences.py` |
-| Table 7 (Appendix D) | `check_sense_range.py` |
-| Appendix E (English headwords of both dictionaries) | `check_english_nodes.py` |
-| Table 4 | `measure_source_swap.py` |
-| Appendices C.1 and C.2 | `describe_comparison_cells.py --comparison <comparison>` for the comparisons of the cell rules |
-| Mutual pairs (Section 7) | `compare_mutual_pairs.py` |
+| The comparisons (Sections 6 and 7, Table 8) | `comparison/01_compare_languages.py --comparison <comparison>` for each comparison of §1 |
+| The cell rules (Appendices C.1 and E) | `comparison/01_compare_languages.py --comparison <comparison> --analyses cell_rules` for main_comparison, wiktionary_jwn, wiktionary_shared and wiktionary_shared_synsets |
+| Size penalty 16 and the random-order share (Appendix E) | `comparison/01_compare_languages.py --comparison main_comparison --share penalty_16`, and `--share random_order` |
+| Self comparisons (Appendix D) | `comparison/02_compare_with_itself.py --graph <graph>` for pwn/shared/L1, jwn/all/L1, pwn/all/L1 and wkt/pwn_shared/L1, and with `--share penalty_16` and `--share random_order` for pwn/shared/L1 and jwn/all/L1 |
+| P̃ (Table 8, Appendix D) | `comparison/03_normalize_comparisons.py --cell-rules main_comparison wiktionary_jwn wiktionary_shared wiktionary_shared_synsets`, and `comparison/03_normalize_comparisons.py --share <share> --comparisons main_comparison --cell-rules` for penalty_16 and random_order |
+| Table 3, Table 5, Sections 6 and 7 | `comparison/04_compare_differences.py` |
+| Table 7 (Appendix D) | `comparison/05_check_sense_range.py` |
+| Appendix E (English headwords of both dictionaries) | `comparison/06_check_english_nodes.py` |
+| Table 4 | `comparison/07_measure_source_swap.py` |
+| Appendices C.1 and C.2 | `comparison/08_describe_comparison_cells.py --comparison <comparison>` for the comparisons of the cell rules |
+| Mutual pairs (Section 7) | `comparison/09_compare_mutual_pairs.py` |
 
 Each run takes from a few minutes to about an hour.
 

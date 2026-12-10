@@ -1,6 +1,6 @@
 """Write the source swaps.
 
-scripts/measure_source_swap.py writes into
+scripts/comparison/07_measure_source_swap.py writes into
 <results dir>/comparison/source_swap/<share>/:
 
 - source_swap.tsv: one row per target graph (jwn, then pwn), analysis

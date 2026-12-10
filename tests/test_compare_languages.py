@@ -1,7 +1,7 @@
-"""Tests for scripts/compare_languages.py on the example of comparison_example.py.
+"""Tests for 01_compare_languages.py on the example of comparison_example.py.
 
 The grounding shares of both graphs are estimated first with
-scripts/estimate_grounding_shares.py, with short settings. Node counts are
+scripts/grounding/01_estimate_grounding_shares.py, with short settings. Node counts are
 worked out by hand from the example; the rest is an invariant: two
 processes with different hash seeds write the same bytes.
 """
@@ -23,8 +23,8 @@ from defgraph.common.file_io import read_tsv
 from defgraph.comparison.comparison_io import ANALYSES_HEADER
 
 REPOSITORY = Path(__file__).resolve().parent.parent
-ESTIMATE = REPOSITORY / "scripts" / "estimate_grounding_shares.py"
-COMPARE = REPOSITORY / "scripts" / "compare_languages.py"
+ESTIMATE = REPOSITORY / "scripts" / "grounding" / "01_estimate_grounding_shares.py"
+COMPARE = REPOSITORY / "scripts" / "comparison" / "01_compare_languages.py"
 SHORT_CHAINS = [
     "--size-penalty",
     "8",

@@ -27,13 +27,13 @@ which also gives the version, license and checksum of every file.
 
 | Paper | Code | Description |
 |---|---|---|
-| Sections 3.1 and 5.1, Appendix F | `scripts/analyze_definitions.py`, `scripts/build_graph.py`, `scripts/build_wiktionary_graphs.py` | The dictionary graphs: [docs/preprocessing.md](docs/preprocessing.md), [docs/wiktionary.md](docs/wiktionary.md), and their files, [docs/graph_format.md](docs/graph_format.md) |
-| Section 3.1, Table 2 | `scripts/find_kernel_and_core.py` | The strongly connected components and the largest one: [docs/kernel_and_core.md](docs/kernel_and_core.md) |
-| Sections 3.2 and 5.3, Appendix A, Table 2 | `scripts/estimate_grounding_shares.py`, `scripts/summarize_grounding_run.py` | The grounding probabilities: [docs/grounding.md](docs/grounding.md) |
-| Appendix B, Table 6 | `scripts/validate_grounding_shares.py` | The comparison with minimum grounding sets on sampled subgraphs: [docs/grounding.md](docs/grounding.md) |
-| Sections 4, 5.2, 5.4 and 6, Table 3 | `scripts/compare_languages.py`, `scripts/compare_with_itself.py`, `scripts/normalize_comparisons.py`, `scripts/compare_differences.py` | The preservation index and the comparisons of the dictionaries: [docs/comparison.md](docs/comparison.md) |
-| Section 7, Tables 4 and 5 | `scripts/compare_differences.py`, `scripts/measure_source_swap.py`, `scripts/compare_mutual_pairs.py` | Where the agreement comes from: [docs/comparison.md](docs/comparison.md) |
-| Appendices C to E, Tables 7 and 8 | `scripts/describe_comparison_cells.py`, `scripts/check_sense_range.py`, `scripts/check_english_nodes.py`, `scripts/normalize_comparisons.py` | Groups, contributions, the check of the normalization and the other analysis settings: [docs/comparison.md](docs/comparison.md) |
+| Sections 3.1 and 5.1, Appendix F | `scripts/graphs/01_analyze_definitions.py`, `scripts/graphs/02_build_graph.py`, `scripts/graphs/03_build_wiktionary_graphs.py` | The dictionary graphs: [docs/preprocessing.md](docs/preprocessing.md), [docs/wiktionary.md](docs/wiktionary.md), and their files, [docs/graph_format.md](docs/graph_format.md) |
+| Section 3.1, Table 2 | `scripts/graphs/04_find_kernel_and_core.py` | The strongly connected components and the largest one: [docs/kernel_and_core.md](docs/kernel_and_core.md) |
+| Sections 3.2 and 5.3, Appendix A, Table 2 | `scripts/grounding/01_estimate_grounding_shares.py`, `scripts/grounding/02_summarize_grounding_run.py` | The grounding probabilities: [docs/grounding.md](docs/grounding.md) |
+| Appendix B, Table 6 | `scripts/grounding/03_validate_grounding_shares.py` | The comparison with minimum grounding sets on sampled subgraphs: [docs/grounding.md](docs/grounding.md) |
+| Sections 4, 5.2, 5.4 and 6, Table 3 | `scripts/comparison/01_compare_languages.py`, `scripts/comparison/02_compare_with_itself.py`, `scripts/comparison/03_normalize_comparisons.py`, `scripts/comparison/04_compare_differences.py` | The preservation index and the comparisons of the dictionaries: [docs/comparison.md](docs/comparison.md) |
+| Section 7, Tables 4 and 5 | `scripts/comparison/04_compare_differences.py`, `scripts/comparison/07_measure_source_swap.py`, `scripts/comparison/09_compare_mutual_pairs.py` | Where the agreement comes from: [docs/comparison.md](docs/comparison.md) |
+| Appendices C to E, Tables 7 and 8 | `scripts/comparison/03_normalize_comparisons.py`, `scripts/comparison/05_check_sense_range.py`, `scripts/comparison/06_check_english_nodes.py`, `scripts/comparison/08_describe_comparison_cells.py` | Groups, contributions, the check of the normalization and the other analysis settings: [docs/comparison.md](docs/comparison.md) |
 
 Every script explains its options with `--help`. The scripts write the
 graphs under `data/processed/` and every result under `data/results/`.
@@ -41,18 +41,21 @@ The code is in `src/defgraph/`, and the tests are in `tests/`.
 
 ## Reproducing the results
 
-The steps run in the order of the table above, since each reads what the
-ones before it write. The commands and options of every run behind the
-paper are listed at the end of [docs/grounding.md](docs/grounding.md) and
-[docs/comparison.md](docs/comparison.md); every random generator is
+The scripts run folder by folder, `graphs`, `grounding` and then
+`comparison`, and by their numbers within each folder, since each reads
+what the ones before it write. The commands and options of every run
+behind the paper are listed at the end of [docs/grounding.md](docs/grounding.md)
+and [docs/comparison.md](docs/comparison.md); every random generator is
 seeded from the main seed 326616542. On a desktop computer the analysis of
 the definitions of PWN and JWN took about an hour and a half, that of
 Wiktionary two hours on a GPU ([docs/wiktionary.md](docs/wiktionary.md)
 §6), the grounding probabilities about seven hours with the chains run in
 parallel, and the comparisons about six hours.
 
-Next to its results, each script writes `<script>.run.json`: the commit,
-every option, the package versions and the SHA-256 of every input file.
+Next to its results, each script writes `<script>.run.json`, named
+without the step number (`02_build_graph.py` writes `build_graph.run.json`):
+the commit, every option, the package versions and the SHA-256 of every
+input file.
 The outputs are UTF-8 TSV files with sorted rows, so the same input gives
 the same bytes.
 

@@ -8,7 +8,7 @@ and jwn/all/L1, whose Wiktionary nodes take the synsets of the same
 headword in pwn/shared/L1, read for its senses only; and
 wiktionary_shared_synsets, the graphs of wiktionary_shared with the
 translations of wiktionary_jwn) and their grounding results for one
-grounding share, as written by scripts/estimate_grounding_shares.py, using
+grounding share, as written by scripts/grounding/01_estimate_grounding_shares.py, using
 the last attempt of each. For both directions it runs the analyses of
 directions.list_analyses, or with --analyses cell_rules those of
 directions.CELL_RULE_ANALYSES, each with its own shuffles and resamples,
@@ -19,8 +19,8 @@ and analysis; columns in comparison_io.ANALYSES_HEADER), and the run
 record.
 
 Example, with the main seed of the paper's runs (one line):
-    uv run python scripts/compare_languages.py --comparison main_comparison
-    --share penalty_8 --seed 326616542
+    uv run python scripts/comparison/01_compare_languages.py
+    --comparison main_comparison --share penalty_8 --seed 326616542
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 """Read the files of one grounding run, and write its summary.
 
-scripts/summarize_grounding_run.py reads sizes.tsv, checks.tsv and
+scripts/grounding/02_summarize_grounding_run.py reads sizes.tsv, checks.tsv and
 shares.tsv of <results dir>/grounding/<graph>/<share>/
 (grounding_io.py) and writes
 <results dir>/grounding_summary/<graph>/<share>/summary.tsv: columns name

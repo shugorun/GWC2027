@@ -9,14 +9,15 @@ for JWN the Sudachi configuration, and the run record into
 <results dir>/build_graph/analysis/<dictionary>/.
 The run record is deleted first and written last. It lists the SHA-256 of
 every dictionary file, Stanza model and (for JWN) Sudachi file read.
-scripts/build_graph.py (PWN, JWN) and scripts/build_wiktionary_graphs.py
-(Wiktionary) then build the graphs from the stored analysis.
+scripts/graphs/02_build_graph.py (PWN, JWN) and
+scripts/graphs/03_build_wiktionary_graphs.py (Wiktionary) then build the
+graphs from the stored analysis.
 
 The events of making the segments are not stored: build_graph makes the
 segments again and counts them itself.
 
 Example:
-    uv run python scripts/analyze_definitions.py --dictionary jwn
+    uv run python scripts/graphs/01_analyze_definitions.py --dictionary jwn
 """
 
 from __future__ import annotations

@@ -8,7 +8,7 @@ defgraph.kernel.sizes.GraphSizes) and the run record into
 The run record is deleted first and written last.
 
 Example:
-    uv run python scripts/find_kernel_and_core.py --graph jwn/all/L1
+    uv run python scripts/graphs/04_find_kernel_and_core.py --graph jwn/all/L1
 """
 
 from __future__ import annotations

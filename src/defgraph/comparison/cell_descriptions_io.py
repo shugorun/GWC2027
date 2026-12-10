@@ -1,6 +1,6 @@
 """Write the contributions by group and the cell sizes of a comparison.
 
-scripts/describe_comparison_cells.py writes into
+scripts/comparison/08_describe_comparison_cells.py writes into
 <results dir>/comparison/<comparison>/<share>/cells/:
 
 - contributions.tsv: one row per direction (the comparison's first, then

@@ -1,7 +1,7 @@
 """Summarize one grounding run: its set sizes, checks and Monte Carlo errors.
 
 Reads sizes.tsv, checks.tsv and shares.tsv of one graph and grounding
-share, as scripts/estimate_grounding_shares.py wrote them, and summarizes
+share, as scripts/grounding/01_estimate_grounding_shares.py wrote them, and summarizes
 the last attempt (src/defgraph/grounding/summary.py): the number of
 chains and sets, the Core's mean set size, the mean size of the grounding
 sets of the whole graph and the part of it outside the Core, the median
@@ -12,7 +12,7 @@ ratio and the number of flagged checks. Writes
 src/defgraph/grounding/summary_io.py) and the run record.
 
 Example (one line):
-    uv run python scripts/summarize_grounding_run.py --graph jwn/all/L1
+    uv run python scripts/grounding/02_summarize_grounding_run.py --graph jwn/all/L1
     --share penalty_8
 """
 

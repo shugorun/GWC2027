@@ -1,4 +1,4 @@
-"""Tests for scripts/compare_mutual_pairs.py on the graphs of mutual_pair_example.py.
+"""Tests for 09_compare_mutual_pairs.py on the graphs of mutual_pair_example.py.
 
 The row is worked out by hand from the example (see test_kept_row_by_hand
 in test_mutual_pairs.py for the reasoning); the rest is an invariant: two
@@ -12,7 +12,9 @@ from defgraph.mutual_pairs.mutual_pairs_io import JWN_PAIRS_KEPT_HEADER
 from mutual_pair_example import write_example
 from test_compare_languages import REPOSITORY, run
 
-COMPARE_MUTUAL_PAIRS = REPOSITORY / "scripts" / "compare_mutual_pairs.py"
+COMPARE_MUTUAL_PAIRS = (
+    REPOSITORY / "scripts" / "comparison" / "09_compare_mutual_pairs.py"
+)
 
 
 @pytest.fixture(name="example_dirs")

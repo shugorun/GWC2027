@@ -1,4 +1,4 @@
-"""Tests for scripts/build_graph.py and scripts/analyze_definitions.py.
+"""Tests for the scripts 01_analyze_definitions.py and 02_build_graph.py.
 
 Both run on the tiny dictionaries of tiny_dictionaries.py. For build_graph,
 the stored analysis is the one written by hand in tiny_analysis.py, and the
@@ -20,12 +20,12 @@ from defgraph.build_graph.analysis_io import ANALYSIS_RUN_RECORD, get_analysis_d
 from tiny_analysis import BUILD_SCRIPT, REPOSITORY, run_build, write_analysis
 from tiny_dictionaries import write_raw_dir
 
-ANALYZE_SCRIPT = REPOSITORY / "scripts" / "analyze_definitions.py"
+ANALYZE_SCRIPT = REPOSITORY / "scripts" / "graphs" / "01_analyze_definitions.py"
 STANZA_DIR = REPOSITORY / "data" / "raw" / "stanza"
 
 
 def rerun_build(folder, seed="0"):
-    """Run build_graph.py again on the inputs run_build wrote under folder."""
+    """Run graphs/02_build_graph.py again on the inputs run_build wrote under folder."""
     environment = dict(os.environ, PYTHONHASHSEED=seed)
     command = [
         sys.executable,
@@ -260,7 +260,7 @@ def test_build_graph_refuses_an_analysis_of_other_segments(tmp_path):
 
 
 def run_analysis(folder, dictionary, seed):
-    """Run analyze_definitions.py on the tiny dictionaries with the real models."""
+    """Run 01_analyze_definitions.py on the tiny dictionaries with the real models."""
     raw_dir = folder / "raw"
     if not raw_dir.exists():
         write_raw_dir(raw_dir)

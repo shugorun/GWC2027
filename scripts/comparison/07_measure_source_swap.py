@@ -2,8 +2,8 @@
 
 See docs/comparison.md §9. For one grounding share, reads
 pwn/shared/L1, jwn/all/L1 and wkt/pwn_shared/L1 and their grounding
-results, as scripts/compare_languages.py reads a language, and the self
-comparisons of the target graphs (scripts/compare_with_itself.py). For
+results, as scripts/comparison/01_compare_languages.py reads a language, and the self
+comparisons of the target graphs (scripts/comparison/02_compare_with_itself.py). For
 each target graph (jwn/all/L1, and pwn/shared/L1 itself), each analysis
 of source_swap.SWAP_ANALYSES and each cell rule of
 source_swap.SWAP_CELL_RULES it measures, over the common source nodes,
@@ -18,7 +18,7 @@ role. Writes source_swap.tsv into
 src/defgraph/comparison/source_swap_io.py) and the run record.
 
 Example, with the main seed of the paper's runs (one line):
-    uv run python scripts/measure_source_swap.py --share penalty_8
+    uv run python scripts/comparison/07_measure_source_swap.py --share penalty_8
     --seed 326616542
 """
 
@@ -149,8 +149,9 @@ def read_divisors(
     """Return the target's self comparison index of every analysis, as divisors.
 
     Both sides take PWN's synsets, so the rule is the one of the comparisons
-    from PWN into the target, as scripts/compare_differences.py finds it. An
-    index that is not defined is None, which leaves the normalized values
+    from PWN into the target, as scripts/comparison/04_compare_differences.py
+    finds it. An index that is not defined is None, which leaves the
+    normalized values
     undefined; an analysis the self comparison lacks stops the run.
     """
     rule = find_self_rule(SYNSET_TRANSLATION, target_id)

@@ -1,7 +1,7 @@
 """Describe a comparison's contributions by group and its cell sizes.
 
 See docs/comparison.md §8. Reads both graphs of one comparison and their
-grounding results for one grounding share, as scripts/compare_languages.py
+grounding results for one grounding share, as scripts/comparison/01_compare_languages.py
 reads them. For both directions and each analysis (the comparison's own,
 directions.list_analyses, then directions.CELL_RULE_ANALYSES), it sums the
 contributions of the kept source nodes by group
@@ -12,7 +12,7 @@ cell_sizes.tsv into <results dir>/comparison/<comparison>/<share>/cells/
 record.
 
 Example (one line):
-    uv run python scripts/describe_comparison_cells.py
+    uv run python scripts/comparison/08_describe_comparison_cells.py
     --comparison wiktionary_jwn --share penalty_8
 """
 

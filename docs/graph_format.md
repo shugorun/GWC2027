@@ -219,7 +219,7 @@ A graph folder is `data/processed/<dictionary>/<sense selection>/<L0 or L1>`,
 and the graph's path is the part after `data/processed/`, such as
 `jwn/all/L1`. L0 and L1 are the two settings of multi-token matching.
 There are sixteen graphs: the ten of the two WordNets, which
-`scripts/build_graph.py` builds, and the six of Wiktionary, which the
+`scripts/graphs/02_build_graph.py` builds, and the six of Wiktionary, which the
 Wiktionary preprocessing builds.
 
 | Folder | Dictionary | Senses kept |

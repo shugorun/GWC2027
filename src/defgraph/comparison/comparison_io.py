@@ -1,8 +1,9 @@
 """Read the grounding results a comparison needs, and write its results.
 
 The grounding results of one graph and grounding share are those of
-scripts/estimate_grounding_shares.py (src/defgraph/grounding/grounding_io.py):
-core_nodes.tsv, shares.tsv, checks.tsv and the snapshot files of every
+scripts/grounding/01_estimate_grounding_shares.py
+(src/defgraph/grounding/grounding_io.py): core_nodes.tsv, shares.tsv,
+checks.tsv and the snapshot files of every
 attempt. Only the last attempt's snapshots are used, since its estimates
 are the result.
 

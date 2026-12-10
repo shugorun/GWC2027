@@ -1,7 +1,7 @@
 """Compare a graph with itself, the divisor of the normalized preservation index.
 
 See docs/comparison.md §3. Reads one graph and its grounding results for
-one grounding share, as scripts/compare_languages.py reads a language
+one grounding share, as scripts/comparison/01_compare_languages.py reads a language
 (the last attempt), and for a Wiktionary graph the senses of
 pwn/shared/L1, whose synsets its nodes take. For each rule of
 self_comparison.list_self_translation_kinds and each analysis of
@@ -14,7 +14,7 @@ split_halves.tsv into <results dir>/comparison/self_comparison/<graph>/
 the run record.
 
 Example, with the main seed of the paper's runs (one line):
-    uv run python scripts/compare_with_itself.py --graph jwn/all/L1
+    uv run python scripts/comparison/02_compare_with_itself.py --graph jwn/all/L1
     --share penalty_8 --seed 326616542
 """
 

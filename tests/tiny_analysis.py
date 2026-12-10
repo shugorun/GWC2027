@@ -26,7 +26,7 @@ from defgraph.graph.types import Segment
 from tiny_dictionaries import JWN_SENSES, PWN_SYNSETS, write_raw_dir
 
 REPOSITORY = Path(__file__).resolve().parent.parent
-BUILD_SCRIPT = REPOSITORY / "scripts" / "build_graph.py"
+BUILD_SCRIPT = REPOSITORY / "scripts" / "graphs" / "02_build_graph.py"
 
 NOUN = "名詞,普通名詞,一般,*,*,*"
 # synset, surface, upos, xpos, head, relation, base form
@@ -153,7 +153,7 @@ def write_analysis(results_dir, raw_dir):
 
 
 def run_build(folder, seed="0"):
-    """Write the tiny inputs under folder and run build_graph.py on them."""
+    """Write the tiny inputs under folder and run graphs/02_build_graph.py on them."""
     raw_dir = folder / "raw"
     results_dir = folder / "results"
     write_raw_dir(raw_dir)

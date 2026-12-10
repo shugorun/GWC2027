@@ -10,15 +10,15 @@ serve to compare an English dictionary written independently of PWN with
 Two scripts make them:
 
 ```
-uv run python scripts/analyze_definitions.py --dictionary wkt
-uv run python scripts/build_wiktionary_graphs.py
+uv run python scripts/graphs/01_analyze_definitions.py --dictionary wkt
+uv run python scripts/graphs/03_build_wiktionary_graphs.py
 ```
 
 The first stores the analysis of every segment
 (`data/results/build_graph/analysis/wkt/`); the second reads it, builds
 and checks the six graphs and writes them under `data/processed/wkt/`.
 It reads the PWN graphs `pwn/all` and `pwn/shared` from
-`data/processed/`, so `scripts/build_graph.py` runs first.
+`data/processed/`, so `scripts/graphs/02_build_graph.py` runs first.
 
 ## 1. Source
 
@@ -130,7 +130,7 @@ uv pip install --python venv "torch==2.14.0+cu126" \
     --index-strategy unsafe-best-match -c req-no-torch.txt
 uv pip install --python venv -r req-no-torch.txt
 uv pip install --python venv --no-deps -e .
-venv/bin/python scripts/analyze_definitions.py --dictionary wkt \
+venv/bin/python scripts/graphs/01_analyze_definitions.py --dictionary wkt \
     --gpu --batch-size 500
 ```
 

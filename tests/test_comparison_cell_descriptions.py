@@ -1,4 +1,4 @@
-"""Tests for cell_descriptions.py and scripts/describe_comparison_cells.py.
+"""Tests for cell_descriptions.py and 08_describe_comparison_cells.py.
 
 Expected values are worked out by hand in the comments, from the example
 of comparison_example.py, or are invariants: the contributions of all
@@ -41,7 +41,7 @@ from defgraph.comparison.directions import (
 from defgraph.graph.types import Node
 from test_compare_languages import REPOSITORY, compare, run, write_example_dirs
 
-DESCRIBE = REPOSITORY / "scripts" / "describe_comparison_cells.py"
+DESCRIBE = REPOSITORY / "scripts" / "comparison" / "08_describe_comparison_cells.py"
 
 
 def nodes(*lemmas):

@@ -2,8 +2,8 @@
 
 See docs/comparison.md §6. For one grounding share, reads the graphs of
 the pairs of differences.DIFFERENCE_PAIRS and their grounding results, as
-scripts/compare_languages.py reads a language, and the self comparisons of
-their target graphs (scripts/compare_with_itself.py). For each pair and
+scripts/comparison/01_compare_languages.py reads a language, and the self comparisons of
+their target graphs (scripts/comparison/02_compare_with_itself.py). For each pair and
 each analysis of differences.DIFFERENCE_ANALYSES (those of the self
 comparison, then source_core) it finds the common source nodes, both
 preservation indexes over them, both normalized indexes, the
@@ -17,7 +17,7 @@ Writes differences.tsv, p_values.tsv and contributions.tsv into
 src/defgraph/comparison/normalization_io.py) and the run record.
 
 Example, with the main seed of the paper's runs (one line):
-    uv run python scripts/compare_differences.py --share penalty_8
+    uv run python scripts/comparison/04_compare_differences.py --share penalty_8
     --seed 326616542
 """
 

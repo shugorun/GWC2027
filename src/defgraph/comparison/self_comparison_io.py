@@ -1,6 +1,6 @@
 """Write and read the results of a graph's self comparison.
 
-scripts/compare_with_itself.py writes, for one graph and grounding share,
+scripts/comparison/02_compare_with_itself.py writes, for one graph and grounding share,
 into <results dir>/comparison/self_comparison/<graph>/<share>/:
 
 - self_comparison.tsv: one row per rule of translation and analysis, in

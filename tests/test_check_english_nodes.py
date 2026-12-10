@@ -1,4 +1,4 @@
-"""Tests for english_nodes.py and scripts/check_english_nodes.py.
+"""Tests for english_nodes.py and scripts/comparison/06_check_english_nodes.py.
 
 The example of comparison_example.py, with a Wiktionary graph written here
 that lacks the PWN nodes c and f: its nodes a, b, d and e, with the cycle
@@ -36,7 +36,7 @@ from test_compare_languages import (
 )
 from test_compare_with_itself import compare_with_itself
 
-CHECK = REPOSITORY / "scripts" / "check_english_nodes.py"
+CHECK = REPOSITORY / "scripts" / "comparison" / "06_check_english_nodes.py"
 WIKTIONARY_EDGES = [("a", "b"), ("b", "d"), ("d", "a"), ("e", "a")]
 WIKTIONARY_SYNSETS = {"a": [101], "b": [102], "d": [104], "e": [105]}
 

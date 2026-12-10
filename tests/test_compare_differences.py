@@ -1,4 +1,4 @@
-"""Tests for scripts/normalize_comparisons.py and scripts/compare_differences.py.
+"""Tests for the scripts 03_normalize_comparisons.py and 04_compare_differences.py.
 
 The example of comparison_example.py with its Wiktionary copy: grounding
 shares, comparisons and self comparisons are made first by the scripts
@@ -30,8 +30,8 @@ from test_compare_languages import (
 )
 from test_compare_with_itself import compare_with_itself
 
-NORMALIZE = REPOSITORY / "scripts" / "normalize_comparisons.py"
-DIFFERENCES = REPOSITORY / "scripts" / "compare_differences.py"
+NORMALIZE = REPOSITORY / "scripts" / "comparison" / "03_normalize_comparisons.py"
+DIFFERENCES = REPOSITORY / "scripts" / "comparison" / "04_compare_differences.py"
 # Few shuffles of each p-value, to keep the test short.
 SHUFFLE_COUNT = 20
 COMPARISONS = [
@@ -53,7 +53,7 @@ def fixture_example_dirs(tmp_path_factory):
         options += ["--processed-dir", str(processed_dir)]
         options += ["--results-dir", str(results_dir)]
         run(COMPARE, options)
-    # The cell rules of the main comparison, which normalize_comparisons.py
+    # The cell rules of the main comparison, which 03_normalize_comparisons.py
     # reads beside its own analyses.
     options = ["--comparison", "main_comparison", "--share", "penalty_8"]
     options += ["--analyses", "cell_rules", "--seed", "7"]

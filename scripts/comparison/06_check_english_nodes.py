@@ -2,13 +2,14 @@
 
 See docs/comparison.md §7. For one grounding share, reads pwn/shared/L1,
 jwn/all/L1 and wkt/pwn_shared/L1 and their grounding results, as
-scripts/compare_languages.py reads a language, and the self comparisons
-of jwn/all/L1 and wkt/pwn_shared/L1 (scripts/compare_with_itself.py).
+scripts/comparison/01_compare_languages.py reads a language, and the self comparisons
+of jwn/all/L1 and wkt/pwn_shared/L1 (scripts/comparison/02_compare_with_itself.py).
 PWN keeps only the senses of its English nodes, the nodes of
 wkt/pwn_shared/L1 (src/defgraph/comparison/english_nodes.py). For each
 pair of english_nodes.ENGLISH_NODE_PAIRS and each analysis of
-self_comparison.SELF_ANALYSES it measures what scripts/compare_differences.py
-measures, the self index of jwn_to_pwn being the self comparison of PWN
+self_comparison.SELF_ANALYSES it measures what
+scripts/comparison/04_compare_differences.py measures, the self index
+of jwn_to_pwn being the self comparison of PWN
 with its English nodes only, and the p-value of each direction over the
 pair's common source nodes. Every random generator gets a seed derived
 from the main seed and its role. Writes differences.tsv and p_values.tsv
@@ -16,7 +17,7 @@ into <results dir>/comparison/english_nodes_check/<share>/ (columns in
 src/defgraph/comparison/english_nodes_io.py) and the run record.
 
 Example, with the main seed of the paper's runs (one line):
-    uv run python scripts/check_english_nodes.py --share penalty_8
+    uv run python scripts/comparison/06_check_english_nodes.py --share penalty_8
     --seed 326616542
 """
 

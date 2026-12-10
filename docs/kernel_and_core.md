@@ -74,7 +74,7 @@ an answer made from another graph or by older code.
 
 ## 5. Files
 
-`scripts/find_kernel_and_core.py` checks its answer with `checks.py` and
+`scripts/graphs/04_find_kernel_and_core.py` checks its answer with `checks.py` and
 then writes, for one graph, into `data/results/kernel_and_core/<graph>/`:
 
 | File | Columns | One row | Rows sorted by |

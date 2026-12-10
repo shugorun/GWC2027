@@ -8,11 +8,11 @@ the paper uses is the penalized random-order share. The scripts read the
 graphs of [graph_format.md](graph_format.md) and find their Cores as
 [kernel_and_core.md](kernel_and_core.md) describes.
 
-| Step | Script | Writes |
-|---|---|---|
-| 1 | `estimate_grounding_shares.py` | `data/results/grounding/<graph>/<share>/`: the grounding share of every node, the set sizes, the checks of the Markov chains, and the snapshots of the Core |
-| 2 | `summarize_grounding_run.py` | `data/results/grounding_summary/<graph>/<share>/summary.tsv`: set sizes, checks and Monte Carlo errors of one run |
-| 3 | `validate_grounding_shares.py` | `data/results/validation/<graph>/`: the sampled subgraphs and the comparison of their shares |
+| Script | Writes |
+|---|---|
+| `grounding/01_estimate_grounding_shares.py` | `data/results/grounding/<graph>/<share>/`: the grounding share of every node, the set sizes, the checks of the Markov chains, and the snapshots of the Core |
+| `grounding/02_summarize_grounding_run.py` | `data/results/grounding_summary/<graph>/<share>/summary.tsv`: set sizes, checks and Monte Carlo errors of one run |
+| `grounding/03_validate_grounding_shares.py` | `data/results/validation/<graph>/`: the sampled subgraphs and the comparison of their shares |
 
 `<share>` is `penalty_8` (the grounding probability of the paper),
 `penalty_16` or `random_order`. The columns of every file are described
@@ -101,7 +101,7 @@ checks.
 
 ## 4. Summaries
 
-`summarize_grounding_run.py` reads the files of one run and writes the
+`grounding/02_summarize_grounding_run.py` reads the files of one run and writes the
 number of chains and sets, the Core's mean set size, the mean size of the
 grounding sets of the whole graph, the checks and the Monte Carlo errors
 of the shares (paper Table 2 and Appendix A.6).
@@ -163,10 +163,10 @@ of speech, and by whether the node lies in a mutual pair.
 
 | Result | Command |
 |---|---|
-| Grounding probabilities of the four graphs (Sections 5.3 and 6) | `estimate_grounding_shares.py --graph <graph> --size-penalty 8 --seed 326616542` for pwn/shared/L1, jwn/all/L1, pwn/all/L1 and wkt/pwn_shared/L1 |
+| Grounding probabilities of the four graphs (Sections 5.3 and 6) | `grounding/01_estimate_grounding_shares.py --graph <graph> --size-penalty 8 --seed 326616542` for pwn/shared/L1, jwn/all/L1, pwn/all/L1 and wkt/pwn_shared/L1 |
 | Size penalty 16 and the random-order share (Appendix E) | `--size-penalty 16 --snapshots-per-chain 6000` and `--random-order`, for pwn/shared/L1 and jwn/all/L1 |
-| Table 2 (set sizes), Appendix A.6 | `summarize_grounding_run.py --graph <graph> --share <share>` for each run above |
-| Table 6, Appendix B | `validate_grounding_shares.py --graph <graph> --seed 326616542` for pwn/shared/L1 and jwn/all/L1 |
+| Table 2 (set sizes), Appendix A.6 | `grounding/02_summarize_grounding_run.py --graph <graph> --share <share>` for each run above |
+| Table 6, Appendix B | `grounding/03_validate_grounding_shares.py --graph <graph> --seed 326616542` for pwn/shared/L1 and jwn/all/L1 |
 
 The runs of pwn/all/L1 and wkt/pwn_shared/L1 were made with
 `--no-repeat`; no check of theirs flagged, so nothing would have been

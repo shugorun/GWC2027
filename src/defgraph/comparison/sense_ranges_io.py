@@ -1,6 +1,6 @@
 """Write the check of how the range of senses moves the comparisons.
 
-scripts/check_sense_range.py writes into
+scripts/comparison/05_check_sense_range.py writes into
 <results dir>/comparison/sense_range_check/<share>/:
 
 - sense_range_check.tsv: one row per analysis (in the order of

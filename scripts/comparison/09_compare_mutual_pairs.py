@@ -13,7 +13,7 @@ must have one largest component. Writes jwn_pairs_kept.tsv
 <results dir>/mutual_pairs/ and the run record.
 
 Example:
-    uv run python scripts/compare_mutual_pairs.py
+    uv run python scripts/comparison/09_compare_mutual_pairs.py
 """
 
 from __future__ import annotations

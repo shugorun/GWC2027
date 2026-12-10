@@ -1,4 +1,4 @@
-"""Tests for scripts/validate_grounding_shares.py.
+"""Tests for scripts/grounding/03_validate_grounding_shares.py.
 
 The validation script runs on a random graph of 120 nodes and 420 edges
 (its Core has 115 nodes), with two subgraphs per small size range and one
@@ -65,7 +65,7 @@ def validate(processed_dir, results_dir, hash_seed):
     options += ["--small-per-range", "2", "--mid-per-range", "1", "--workers", "1"]
     options += ["--processed-dir", str(processed_dir)]
     options += ["--results-dir", str(results_dir)]
-    run("validate_grounding_shares.py", options, hash_seed)
+    run("grounding/03_validate_grounding_shares.py", options, hash_seed)
     return results_dir / "validation" / "pwn" / "all" / "L1"
 
 

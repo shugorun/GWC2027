@@ -1,9 +1,9 @@
-"""Tests for scripts/build_wiktionary_graphs.py and the Wiktionary analysis.
+"""Tests for scripts/graphs/03_build_wiktionary_graphs.py and the Wiktionary analysis.
 
 The build runs on the tiny dump and the hand-made analysis of
 tiny_wiktionary.py, after the tiny PWN graphs are built. Its expected
 graphs and counts are worked out by hand in the comments. The test marked
-needs_data runs analyze_definitions.py on the tiny dump with the real
+needs_data runs graphs/01_analyze_definitions.py on the tiny dump with the real
 Stanza models.
 """
 
@@ -32,7 +32,7 @@ from tiny_wiktionary import (
     write_dump,
 )
 
-ANALYZE_SCRIPT = REPOSITORY / "scripts" / "analyze_definitions.py"
+ANALYZE_SCRIPT = REPOSITORY / "scripts" / "graphs" / "01_analyze_definitions.py"
 STANZA_DIR = REPOSITORY / "data" / "raw" / "stanza"
 ANIMAL, DOG, HOT_DOG = Node("animal", "n"), Node("dog", "n"), Node("hot_dog", "n")
 PUPPY, BARK = Node("puppy", "n"), Node("bark", "v")
@@ -166,7 +166,7 @@ def test_the_build_refuses_an_analysis_of_another_dump(tmp_path):
 
 
 def run_wiktionary_analysis(folder, seed):
-    """Run analyze_definitions.py on the tiny dump with the real models."""
+    """Run graphs/01_analyze_definitions.py on the tiny dump with the real models."""
     write_dump(folder / "raw")
     environment = dict(os.environ, PYTHONHASHSEED=seed)
     command = [

@@ -2,7 +2,7 @@
 
 Reads the English entries of the wiktextract dump and keeps, cleans and
 numbers their senses (docs/wiktionary.md), reads the analysis that
-`analyze_definitions.py --dictionary wkt` stored, and finds the mentions at
+`graphs/01_analyze_definitions.py --dictionary wkt` stored, and finds the mentions at
 L0 and L1 with the English rules of the WordNet preprocessing and PWN's
 exception lists (docs/preprocessing.md §5, §6). wkt/pwn_all and
 wkt/pwn_shared keep the senses of the headwords that are nodes of pwn/all
@@ -14,7 +14,7 @@ the dump to <results dir>/build_graph/wkt/, each with a run record that
 lists the SHA-256 of every input.
 
 Example:
-    uv run python scripts/build_wiktionary_graphs.py
+    uv run python scripts/graphs/03_build_wiktionary_graphs.py
 """
 
 from __future__ import annotations

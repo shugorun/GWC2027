@@ -39,7 +39,7 @@ TOKENS_HEADER = (
 )
 EVENTS_FILE = "events.tsv"
 EVENTS_HEADER = ("synset", "segment_index", "name", "form", "lemma", "pos")
-# The run record that scripts/analyze_definitions.py writes next to them.
+# The run record that scripts/graphs/01_analyze_definitions.py writes next to them.
 ANALYSIS_RUN_RECORD = "analyze_definitions.run.json"
 # The segments the analysis was made from, so that a build can check them.
 SEGMENTS_FILE = "segments.tsv"

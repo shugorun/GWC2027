@@ -1,6 +1,6 @@
 """Read the indexes of the comparisons, and write them normalized and compared.
 
-scripts/normalize_comparisons.py writes
+scripts/comparison/03_normalize_comparisons.py writes
 <results dir>/comparison/normalized/<share>/normalized.tsv, one row per
 comparison, direction and analysis: the comparisons in the order given,
 and within each the rows of its analyses.tsv, then of its
@@ -12,7 +12,7 @@ normalized_preservation_index, the first divided by the second;
 source_self_preservation_index and divided_by_source_self, the same with
 the source graph's self comparison, used only to check the normalization.
 
-scripts/compare_differences.py writes
+scripts/comparison/04_compare_differences.py writes
 <results dir>/comparison/differences/<share>/differences.tsv, one row per
 pair of comparisons (differences.DIFFERENCE_PAIRS, in that order) and
 analysis (differences.DIFFERENCE_ANALYSES, in that order: those of the
@@ -25,8 +25,9 @@ the same for second_; normalized_difference with its difference interval
 normalized_difference_low and normalized_difference_high; difference,
 difference_low and difference_high, the same before division.
 
-scripts/compare_differences.py and scripts/check_english_nodes.py write
-p_values.tsv beside their differences.tsv, one row per pair, analysis and
+scripts/comparison/04_compare_differences.py and
+scripts/comparison/06_check_english_nodes.py write p_values.tsv beside
+their differences.tsv, one row per pair, analysis and
 direction (the first of the pair, then the second), in the order of
 their differences.tsv.
 Columns: pair, analysis, band_count, comparison, direction,
@@ -34,7 +35,7 @@ source_node_count (the common source nodes of the pair that the direction
 keeps) and p_value (over those nodes, with the bands and cells made among
 them).
 
-scripts/compare_differences.py also writes contributions.tsv beside its
+scripts/comparison/04_compare_differences.py also writes contributions.tsv beside its
 differences.tsv: the contributions of each direction over the common
 source nodes of its pair, by group (cell_descriptions.group_contributions,
 whose groups it keeps in their order). One row per pair, analysis,
@@ -144,7 +145,7 @@ def read_analysis_indexes(path: Path) -> list[AnalysisIndex]:
     Parameters
     ----------
     path
-        An analyses.tsv of scripts/compare_languages.py.
+        An analyses.tsv of scripts/comparison/01_compare_languages.py.
 
     Returns
     -------

@@ -1,10 +1,11 @@
 """Divide each comparison's preservation index by its target's self comparison.
 
 See docs/comparison.md §4. For one grounding share, reads the
-analyses.tsv of each comparison given (scripts/compare_languages.py), the
+analyses.tsv of each comparison given (scripts/comparison/01_compare_languages.py), the
 cell_rules/analyses.tsv of each comparison named by --cell-rules, and the
-self_comparison.tsv of every graph they need (scripts/compare_with_itself.py).
-A comparison named by --cell-rules must have its cell rules, one not
+self_comparison.tsv of every graph they need
+(scripts/comparison/02_compare_with_itself.py). A comparison named by
+--cell-rules must have its cell rules, one not
 named must have none, and every name must be among the comparisons
 given, so that no analysis is left out unseen.
 Each index is divided by the index of the target graph's self comparison
@@ -15,7 +16,7 @@ the normalization, by the source graph's. Writes
 src/defgraph/comparison/normalization_io.py) and the run record.
 
 Example (one line):
-    uv run python scripts/normalize_comparisons.py --share penalty_16
+    uv run python scripts/comparison/03_normalize_comparisons.py --share penalty_16
     --comparisons main_comparison --cell-rules
 """
 

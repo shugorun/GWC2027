@@ -1,4 +1,4 @@
-"""Tests for source_swap.py and scripts/measure_source_swap.py.
+"""Tests for source_swap.py and scripts/comparison/07_measure_source_swap.py.
 
 The example of comparison_example.py, with the Wiktionary graph of
 test_check_english_nodes.py: nodes a, b, d and e, the cycle
@@ -70,7 +70,7 @@ from test_compare_languages import (
 )
 from test_compare_with_itself import compare_with_itself
 
-MEASURE = REPOSITORY / "scripts" / "measure_source_swap.py"
+MEASURE = REPOSITORY / "scripts" / "comparison" / "07_measure_source_swap.py"
 # Wiktionary Core a, b, d: snapshots {a}, {b} and {b}, {d} in two batches:
 # batch shares (0.5, 0.5, 0) and (0, 0.5, 0.5); shares a 0.25, b 0.5,
 # d 0.25.

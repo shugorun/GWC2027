@@ -11,7 +11,7 @@ subgraphs.tsv, nodes.tsv, summary.tsv, groups.tsv and draws.tsv (columns
 in validation_io.py) and the run record.
 
 Example, with the main seed of the paper's runs (one line):
-    uv run python scripts/validate_grounding_shares.py --graph jwn/all/L1
+    uv run python scripts/grounding/03_validate_grounding_shares.py --graph jwn/all/L1
     --seed 326616542
 """
 

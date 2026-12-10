@@ -1,9 +1,9 @@
-"""Tests for scripts/check_sense_range.py.
+"""Tests for scripts/comparison/05_check_sense_range.py.
 
 The example of comparison_example.py with its Wiktionary copy and a
 pwn/all/L1 graph written here, whose shared synsets agree with
 pwn/shared/L1. The grounding shares are estimated first with
-scripts/estimate_grounding_shares.py, with short settings. Counts are
+scripts/grounding/01_estimate_grounding_shares.py, with short settings. Counts are
 worked out by hand, and so is the self comparison of pwn/all/L1 from the
 grounding shares of its Core as estimated; the rest is an invariant: two
 processes with different hash seeds write the same bytes.
@@ -32,7 +32,7 @@ from test_compare_languages import (
     write_wiktionary_dirs,
 )
 
-CHECK_SENSE_RANGE = REPOSITORY / "scripts" / "check_sense_range.py"
+CHECK_SENSE_RANGE = REPOSITORY / "scripts" / "comparison" / "05_check_sense_range.py"
 # pwn/all/L1: every sense of pwn/shared/L1 (synsets 1-5 of a-e) and more:
 # a and d also 11 and 14, e also 15, and g only 16, all outside the
 # shared synsets.

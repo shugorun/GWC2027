@@ -37,7 +37,7 @@ from defgraph.build_graph.analysis_io import (
 )
 from tiny_analysis import REPOSITORY, make_segments, make_tokens, run_build
 
-WIKTIONARY_SCRIPT = REPOSITORY / "scripts" / "build_wiktionary_graphs.py"
+WIKTIONARY_SCRIPT = REPOSITORY / "scripts" / "graphs" / "03_build_wiktionary_graphs.py"
 DUMP_PATH = ("wkt", "raw-wiktextract-data.jsonl.gz")
 
 
@@ -147,7 +147,7 @@ def run_wiktionary_build(folder, seed="0", *, check=True):
 
 
 def rerun_wiktionary_build(folder, seed="0", *, check=True):
-    """Run build_wiktionary_graphs.py on the inputs already under folder."""
+    """Run graphs/03_build_wiktionary_graphs.py on the inputs already under folder."""
     environment = dict(os.environ, PYTHONHASHSEED=seed)
     command = [
         sys.executable,

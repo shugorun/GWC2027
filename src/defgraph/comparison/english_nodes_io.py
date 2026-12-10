@@ -1,6 +1,6 @@
 """Name the folder of the check with the English nodes of both dictionaries.
 
-scripts/check_english_nodes.py writes into
+scripts/comparison/06_check_english_nodes.py writes into
 <results dir>/comparison/english_nodes_check/<share>/:
 
 - differences.tsv: the columns of normalization_io.DIFFERENCES_HEADER,

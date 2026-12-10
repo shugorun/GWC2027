@@ -30,7 +30,7 @@ class RecordError(ValueError):
 
 Pos = Literal["n", "v", "a", "r"]
 Dictionary = Literal["jwn", "pwn", "wkt"]
-# The two WordNets: the dictionaries that scripts/build_graph.py reads.
+# The two WordNets: the dictionaries that scripts/graphs/02_build_graph.py reads.
 WordNet = Literal["jwn", "pwn"]
 SenseSelection = Literal["all", "first", "checked", "shared", "pwn_all", "pwn_shared"]
 MultiTokenMatching = Literal["L0", "L1"]
@@ -418,7 +418,7 @@ def list_graph_ids(dictionaries: tuple[Dictionary, ...]) -> tuple[GraphId, ...]:
     return tuple(graph_ids)
 
 
-# The ten graphs that scripts/build_graph.py builds from the two WordNets.
+# The ten graphs that scripts/graphs/02_build_graph.py builds from the two WordNets.
 WORDNET_GRAPH_IDS = list_graph_ids(WORDNETS)
 # The six graphs that the Wiktionary preprocessing builds.
 WIKTIONARY_GRAPH_IDS = list_graph_ids(("wkt",))

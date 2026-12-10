@@ -1,4 +1,4 @@
-"""Tests for scripts/estimate_grounding_shares.py.
+"""Tests for scripts/grounding/01_estimate_grounding_shares.py.
 
 The script runs on the sample graph pwn/all/L0 (tests/graph_sample), whose
 components were worked out by hand in test_components.py: a Core of three
@@ -19,7 +19,7 @@ import pytest
 from defgraph.common.file_io import read_tsv
 
 REPOSITORY = Path(__file__).resolve().parent.parent
-SCRIPT = REPOSITORY / "scripts" / "estimate_grounding_shares.py"
+SCRIPT = REPOSITORY / "scripts" / "grounding" / "01_estimate_grounding_shares.py"
 SAMPLE_DIR = Path(__file__).resolve().parent / "graph_sample"
 SHARES_HEADER = ("component", "lemma", "pos", "share", "monte_carlo_error")
 SMALL_RUN = [

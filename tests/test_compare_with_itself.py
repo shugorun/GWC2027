@@ -1,7 +1,7 @@
-"""Tests for scripts/compare_with_itself.py on the example of comparison_example.py.
+"""Tests for 02_compare_with_itself.py on the example of comparison_example.py.
 
 The grounding shares are estimated first with
-scripts/estimate_grounding_shares.py, with short settings. Row and node
+scripts/grounding/01_estimate_grounding_shares.py, with short settings. Row and node
 counts are worked out by hand from the example; the index by the same
 headword is 1 (an invariant); the rest is an invariant too: two processes
 with different hash seeds write the same bytes.
@@ -21,7 +21,9 @@ from test_compare_languages import (
     write_wiktionary_dirs,
 )
 
-COMPARE_WITH_ITSELF = REPOSITORY / "scripts" / "compare_with_itself.py"
+COMPARE_WITH_ITSELF = (
+    REPOSITORY / "scripts" / "comparison" / "02_compare_with_itself.py"
+)
 SELF_DIR = ("comparison", "self_comparison")
 
 

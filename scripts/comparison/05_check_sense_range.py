@@ -6,7 +6,7 @@ the same headword needs no normalization, so the index by synsets divided
 by the self comparison of pwn/shared/L1 should come close to the index by
 the same headword, and closer than divided by the self comparison of
 pwn/all/L1. For one grounding share this script reads both graphs and
-their grounding results, as scripts/compare_languages.py reads a
+their grounding results, as scripts/comparison/01_compare_languages.py reads a
 language, and for each analysis of directions.list_analyses measures,
 each with its Monte Carlo error: the index by synsets and by the same
 headword over the source nodes both rules keep and over those of them all
@@ -23,7 +23,7 @@ outside_senses.tsv into <results dir>/comparison/sense_range_check/<share>/
 record.
 
 Example, with the main seed of the paper's runs (one line):
-    uv run python scripts/check_sense_range.py --share penalty_8
+    uv run python scripts/comparison/05_check_sense_range.py --share penalty_8
     --seed 326616542
 """
 

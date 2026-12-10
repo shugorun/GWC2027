@@ -162,10 +162,37 @@ def get_run_record_path(out_dir: Path) -> Path:
     Returns
     -------
     Path
-        out_dir/<script>.run.json, named after the script that is running.
+        out_dir/<script>.run.json, named after the script that is running
+        without its step number: scripts/graphs/02_build_graph.py keeps its
+        record in build_graph.run.json.
     """
     script = Path(sys.argv[0]).resolve()
-    return out_dir / f"{script.stem}.run.json"
+    return out_dir / f"{remove_step_number(script.stem)}.run.json"
+
+
+def remove_step_number(script_name: str) -> str:
+    """Return the name of a script without the step number in front of it.
+
+    A record is named after what its script does, not after the script's
+    place in the order of the steps, so a later step can find the record
+    of an earlier one by a fixed name (analysis_io.ANALYSIS_RUN_RECORD).
+
+    Parameters
+    ----------
+    script_name
+        The script's file name without ".py", such as "02_build_graph".
+
+    Returns
+    -------
+    str
+        The name after the digits and the "_" that follows them, such as
+        "build_graph"; the name unchanged if it does not start with digits
+        and a "_".
+    """
+    step_number, separator, rest = script_name.partition("_")
+    if separator and step_number.isdecimal() and rest:
+        return rest
+    return script_name
 
 
 def write_run_record(

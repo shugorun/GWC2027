@@ -16,6 +16,7 @@ from defgraph.common.run_record import (
     current_commit,
     get_run_record_path,
     now,
+    remove_step_number,
     write_run_record,
 )
 
@@ -47,6 +48,17 @@ def test_the_record_holds_the_run_and_is_named_after_the_script():
     assert record["platform"]["system"] == sys.platform
     # The finishing time carries its offset from UTC.
     assert datetime.fromisoformat(record["finished_at"]).utcoffset() is not None
+
+
+def test_a_record_name_drops_the_step_number_of_its_script():
+    # Expected values from the remove_step_number docstring: the digits and
+    # the "_" after them go; any other name stays as it is.
+    assert remove_step_number("02_build_graph") == "build_graph"
+    assert remove_step_number("10_compare_mutual_pairs") == "compare_mutual_pairs"
+    assert remove_step_number("build_graph") == "build_graph"
+    assert remove_step_number("v2_build_graph") == "v2_build_graph"
+    assert remove_step_number("02build_graph") == "02build_graph"
+    assert remove_step_number("02_") == "02_"
 
 
 def test_the_record_keeps_the_sha256_of_each_input_sorted_by_path():

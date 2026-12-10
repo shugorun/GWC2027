@@ -1,6 +1,6 @@
 """Write which mutual pairs of JWN PWN and Wiktionary keep.
 
-scripts/compare_mutual_pairs.py writes into <results dir>/mutual_pairs/:
+scripts/comparison/09_compare_mutual_pairs.py writes into <results dir>/mutual_pairs/:
 
 - jwn_pairs_kept.tsv: the JWN mutual pairs kept in PWN and in Wiktionary,
   the English nodes being those of wkt/pwn_shared/L1 (jwn_pairs.py). One

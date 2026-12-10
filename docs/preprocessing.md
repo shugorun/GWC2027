@@ -7,11 +7,11 @@ Sections 3.1 and 5.1, Appendix F). The data and analyzers, with their
 versions, are in [data_sources.md](data_sources.md); Wiktionary is in
 [wiktionary.md](wiktionary.md).
 
-| Step | Script | Writes |
-|---|---|---|
-| 1 | `analyze_definitions.py --dictionary jwn` (and `pwn`) | `data/results/build_graph/analysis/<dictionary>/`: the segments and their stored analysis |
-| 2 | `build_graph.py` | `data/processed/<dictionary>/<sense selection>/<L0 or L1>/`: the files of each of the ten graphs; their counts under `data/results/build_graph/` |
-| 3 | `find_kernel_and_core.py --graph <graph>` | `data/results/kernel_and_core/<graph>/`: the Kernel, the components and the Core ([kernel_and_core.md](kernel_and_core.md)) |
+| Script | Writes |
+|---|---|
+| `graphs/01_analyze_definitions.py --dictionary jwn` (and `pwn`) | `data/results/build_graph/analysis/<dictionary>/`: the segments and their stored analysis |
+| `graphs/02_build_graph.py` | `data/processed/<dictionary>/<sense selection>/<L0 or L1>/`: the files of each of the ten graphs; their counts under `data/results/build_graph/` |
+| `graphs/04_find_kernel_and_core.py --graph <graph>` | `data/results/kernel_and_core/<graph>/`: the Kernel, the components and the Core ([kernel_and_core.md](kernel_and_core.md)) |
 
 On a desktop computer the analysis took about an hour for PWN and half an
 hour for JWN, and building the ten graphs from the stored analysis a few

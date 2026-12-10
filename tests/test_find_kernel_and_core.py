@@ -1,4 +1,4 @@
-"""Tests for scripts/find_kernel_and_core.py and src/defgraph/kernel/kernel_io.py.
+"""Tests for 04_find_kernel_and_core.py and src/defgraph/kernel/kernel_io.py.
 
 The script is run on the sample graphs (tests/graph_sample). The expected
 files are those of the Kernel and components worked out by hand in
@@ -20,7 +20,7 @@ from defgraph.kernel.kernel_io import write_components, write_kernel_nodes
 from defgraph.kernel.sizes import count_graph_sizes
 
 REPOSITORY = Path(__file__).resolve().parent.parent
-SCRIPT = REPOSITORY / "scripts" / "find_kernel_and_core.py"
+SCRIPT = REPOSITORY / "scripts" / "graphs" / "04_find_kernel_and_core.py"
 SAMPLE_DIR = Path(__file__).resolve().parent / "graph_sample"
 GRAPH_FILE_NAMES = [
     "nodes.tsv",
@@ -128,7 +128,7 @@ def test_the_run_record_holds_the_sha256_of_every_graph_file(tmp_path):
         expected_inputs[f"jwn/all/L1/{name}"] = hashlib.sha256(file_bytes).hexdigest()
     assert record["inputs"] == expected_inputs
     assert list(record["inputs"]) == sorted(expected_inputs)
-    assert record["script"] == "find_kernel_and_core.py"
+    assert record["script"] == "04_find_kernel_and_core.py"
     assert record["options"]["graph"] == "jwn/all/L1"
 
 
