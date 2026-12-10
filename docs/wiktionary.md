@@ -99,8 +99,9 @@ Beside its synset, each sense keeps the title of its entry, as the dump
 writes it, in `data/results/build_graph/wkt/titles.tsv`. A lemma is
 lowercased and loses its accents (`Paris` and `paris` are two pages but
 one lemma), so only the title names the page the definition comes from,
-https://en.wiktionary.org/wiki/<title> with `_` for each space. The
-history of that page lists the authors of the definition, whom the
+https://en.wiktionary.org/wiki/<title> with `_` for each space and the
+other characters that a URL reserves percent-encoded (`?` as `%3F`, `%`
+as `%25`). The history of that page lists the authors of the definition, whom the
 license of Wiktionary (CC BY-SA) asks a reuser to credit.
 
 ## 6. Analysis and mentions

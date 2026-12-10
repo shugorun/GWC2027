@@ -49,13 +49,15 @@ derived from PWN and JWN also stay under their own licenses.
 
 | Archive | Contents |
 |---|---|
-| `graphs.zip` | The four graphs of the paper (`pwn/shared/L1`, `pwn/all/L1`, `jwn/all/L1` and `wkt/pwn_shared/L1`): headwords, edges, senses, definitions and the mentions that make each edge |
-| `analysis.zip` | The analysis of every definition of PWN, JWN and Wiktionary, from which `scripts/graphs/02_build_graph.py` and `scripts/graphs/03_build_wiktionary_graphs.py` build every graph without running the analyzers |
-| `results.zip` | The strongly connected components, the grounding probability of every headword, the comparison with minimum grounding sets, and the comparisons of the dictionaries |
+| `graphs.zip` | Every graph that the preprocessing builds, under `data/processed/<dictionary>/<sense selection>/<L0 or L1>/`: the four of the paper (`pwn/shared/L1`, `pwn/all/L1`, `jwn/all/L1` and `wkt/pwn_shared/L1`) and the twelve others of [docs/preprocessing.md](docs/preprocessing.md) and [docs/wiktionary.md](docs/wiktionary.md). Each holds its headwords, edges, senses, definitions and the mentions that make each edge, and the counts of its preprocessing; `data/results/build_graph/wkt/titles.tsv` names the Wiktionary page of every Wiktionary sense |
+| `analysis.zip` | The analysis of every definition of PWN, JWN and Wiktionary: its tokens, with their base forms, tags, heads and relations. With it, `scripts/graphs/02_build_graph.py` and `scripts/graphs/03_build_wiktionary_graphs.py` build the graphs without running the analyzers, but they still read the dictionaries in `data/raw/`; for Wiktionary that is the dump of 2026-09-02, which kaikki.org no longer offers |
+| `results.zip` | The Kernel, the Core and the strongly connected components of every graph, the grounding probability of every headword, the comparison with minimum grounding sets, and the comparisons of the dictionaries |
 | `grounding_snapshots.zip` | The grounding sets drawn in the largest strongly connected component of each graph, which the comparisons read |
 
-Each archive unpacks into `data/`, where the scripts read it, so a step
-can be run on the files of the steps before it without running them.
+Unzipped at the root of a checkout, each archive puts its files under
+`data/`, where the scripts read them, with its license notices in
+`data/LICENSE.md` and `data/licenses/`. A step can then be run on the
+files of the steps before it without running them.
 
 ## Reproducing the results
 
@@ -71,7 +73,7 @@ Wiktionary two hours on a GPU ([docs/wiktionary.md](docs/wiktionary.md)
 parallel, and the comparisons about six hours. kaikki.org replaces its
 Wiktionary dump about once a week, so the dump of 2026-09-02 that the
 Wiktionary graphs were built from is no longer offered there; `graphs.zip`
-holds those graphs.
+holds all six Wiktionary graphs.
 
 Next to its results, each script writes `<script>.run.json`, named
 without the step number (`02_build_graph.py` writes `build_graph.run.json`):

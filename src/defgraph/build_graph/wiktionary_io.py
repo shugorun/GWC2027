@@ -178,8 +178,9 @@ def write_titles(out_dir: Path, titles: Iterable[SynsetTitle]) -> None:
 
     Its columns are synset and title, the entry's title as the dump writes
     it (wiktextract's "word"). The page is
-    https://en.wiktionary.org/wiki/<title>, with "_" for each space; its
-    history lists the authors of the definition.
+    https://en.wiktionary.org/wiki/<title>, with "_" for each space and
+    the other characters that a URL reserves percent-encoded ("?" as
+    "%3F", "%" as "%25"); its history lists the authors of the definition.
 
     Parameters
     ----------

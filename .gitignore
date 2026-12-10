@@ -7,6 +7,10 @@
 /data/processed/
 /data/results/
 
+# The license notices that come with the published data (README, Data).
+/data/LICENSE.md
+/data/licenses/
+
 # The Python environment: rebuilt from uv.lock with `uv sync`.
 /.venv/
 __pycache__/
