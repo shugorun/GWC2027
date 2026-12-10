@@ -6,7 +6,7 @@ parts of speech, it is no form-of or alt-of sense, and it has a
 definition. Its lemma is the entry's title spelled as PWN spells lemmas,
 its definition its own text with the characters that the graph format
 forbids taken out, and its synset a number of its own
-(docs/graph_format.md §1, §2), with the title of its entry beside it.
+(docs/graph_format.md §1, §2), with the page title of its entry beside it.
 Everything dropped or changed is counted.
 """
 
@@ -111,8 +111,8 @@ class WiktionaryEntry:
 class SynsetTitle:
     """The title of the Wiktionary page that the sense of a synset comes from.
 
-    A lemma is lowercased and loses its accents, so only the title names
-    the page, whose history lists the authors of the definition.
+    A lemma is lowercased and loses its accents, so only the page title
+    names the page, whose history lists the authors of the definition.
     """
 
     synset: str
@@ -125,7 +125,7 @@ class WiktionaryDictionary:
 
     `senses` are sorted by part of speech, lemma and synset, and
     `segments` and `titles` by synset; each synset has one sense, one
-    segment, numbered 0, and the title of its entry.
+    segment, numbered 0, and the page title of its entry.
     """
 
     senses: tuple[Sense, ...]

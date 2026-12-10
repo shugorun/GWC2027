@@ -182,8 +182,8 @@ def read_strings(value: object, place: str) -> tuple[str, ...]:
 def write_titles(out_dir: Path, titles: Iterable[SynsetTitle]) -> None:
     """Write titles.tsv: the page title of every synset, sorted by synset.
 
-    Its columns are synset and title, the title of the page of the
-    synset's entry (WiktionaryEntry.page_title). The page is
+    Its columns are synset and title, the page title of the synset's
+    entry (WiktionaryEntry.page_title). The page is
     https://en.wiktionary.org/wiki/<title>, with "_" for each space and
     percent-encoded as in the path of a URL ("?" as "%3F", "%" as "%25");
     its history lists the authors of the definition.
@@ -193,7 +193,7 @@ def write_titles(out_dir: Path, titles: Iterable[SynsetTitle]) -> None:
     out_dir
         The folder of the counts of reading the dump. It must exist.
     titles
-        The title of each synset of wkt/all.
+        The page title of each synset of wkt/all.
     """
     rows = []
     for synset_title in titles:
