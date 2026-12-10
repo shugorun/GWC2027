@@ -130,9 +130,9 @@ def test_the_counts_of_reading_the_dump_are_written(tmp_path):
 def test_the_page_title_of_every_sense_is_written(tmp_path):
     run_wiktionary_build(tmp_path)
     reading_dir = tmp_path / "results" / "build_graph" / "wkt"
-    # By hand, from the table of tiny_wiktionary.py: each synset gets the
-    # title of its entry as the dump writes it, so the page of hot_dog is
-    # "hot dog", with a space.
+    # By hand, from the table of tiny_wiktionary.py: no entry there has an
+    # original_title, so each synset gets the page title its entry's word
+    # names, and the page of hot_dog is "hot dog", with a space.
     assert read_rows(reading_dir / "titles.tsv") == [
         "synset\ttitle",
         "00000001-n\tanimal",

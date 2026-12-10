@@ -116,7 +116,7 @@ class SynsetTitle:
     """
 
     synset: str
-    title: str
+    page_title: str
 
 
 @dataclass(frozen=True, slots=True)

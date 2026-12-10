@@ -184,7 +184,7 @@ def write_titles(out_dir: Path, titles: Iterable[SynsetTitle]) -> None:
 
     Its columns are synset and title, the page title of the synset's
     entry (WiktionaryEntry.page_title). The page is
-    https://en.wiktionary.org/wiki/<title>, with "_" for each space and
+    https://en.wiktionary.org/wiki/<page title>, with "_" for each space and
     percent-encoded as in the path of a URL ("?" as "%3F", "%" as "%25");
     its history lists the authors of the definition.
 
@@ -197,6 +197,6 @@ def write_titles(out_dir: Path, titles: Iterable[SynsetTitle]) -> None:
     """
     rows = []
     for synset_title in titles:
-        rows.append([synset_title.synset, synset_title.title])
+        rows.append([synset_title.synset, synset_title.page_title])
     rows.sort()
     write_tsv(out_dir / TITLES_FILE, TITLES_HEADER, rows)

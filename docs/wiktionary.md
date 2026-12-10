@@ -99,14 +99,14 @@ Beside its synset, each sense keeps the page title of its entry in
 `data/results/build_graph/wkt/titles.tsv`. A lemma is lowercased and
 loses its accents (`Paris` and `paris` are two pages but one lemma), so
 only the page title names the page the definition comes from,
-https://en.wiktionary.org/wiki/<page title> with `_` for each space and
+`https://en.wiktionary.org/wiki/<page title>` with `_` for each space and
 percent-encoded as in the path of a URL (`?` as `%3F`, `%` as `%25`).
 The history of that page lists the authors of the definition, whom the
 license of Wiktionary (CC BY-SA) asks a reuser to credit. The page title
 is the entry's title, except for a title that Wiktionary cannot use as
 the name of a page: that page lies under `Unsupported titles/`, and the
-dump gives its name as `original_title` (the entry C`num`, for C#, is on
-`` Unsupported titles/C`num` ``).
+dump gives its name as `original_title` (the entry `` C`num` ``, for C#,
+is on `` Unsupported titles/C`num` ``).
 
 ## 6. Analysis and mentions
 
