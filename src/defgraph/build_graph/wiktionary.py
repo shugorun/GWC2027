@@ -6,7 +6,8 @@ parts of speech, it is no form-of or alt-of sense, and it has a
 definition. Its lemma is the entry's title spelled as PWN spells lemmas,
 its definition its own text with the characters that the graph format
 forbids taken out, and its synset a number of its own
-(docs/graph_format.md §1, §2). Everything dropped or changed is counted.
+(docs/graph_format.md §1, §2), with the title of its entry beside it.
+Everything dropped or changed is counted.
 """
 
 from __future__ import annotations
@@ -99,16 +100,29 @@ class WiktionaryEntry:
 
 
 @dataclass(frozen=True, slots=True)
+class SynsetTitle:
+    """The title of the Wiktionary page that the sense of a synset comes from.
+
+    A lemma is lowercased and loses its accents, so only the title names
+    the page, whose history lists the authors of the definition.
+    """
+
+    synset: str
+    title: str
+
+
+@dataclass(frozen=True, slots=True)
 class WiktionaryDictionary:
-    """The senses kept, their segments, and the counts of what happened.
+    """The senses kept, their segments and titles, and what happened.
 
     `senses` are sorted by part of speech, lemma and synset, and
-    `segments` by synset; each synset has one sense and one segment,
-    numbered 0.
+    `segments` and `titles` by synset; each synset has one sense, one
+    segment, numbered 0, and the title of its entry.
     """
 
     senses: tuple[Sense, ...]
     segments: tuple[Segment, ...]
+    titles: tuple[SynsetTitle, ...]
     counts: Counter[str]
 
 
@@ -132,9 +146,9 @@ def keep_wiktionary_senses(entries: Iterable[WiktionaryEntry]) -> WiktionaryDict
     Returns
     -------
     WiktionaryDictionary
-        The senses and segments of wkt/all, and the counts of every entry
-        and sense read, kept, dropped (by reason) and changed: every name
-        of READING_NAMES, and one per other part of speech met.
+        The senses, segments and titles of wkt/all, and the counts of every
+        entry and sense read, kept, dropped (by reason) and changed: every
+        name of READING_NAMES, and one per other part of speech met.
     """
     counts: Counter[str] = Counter(dict.fromkeys(READING_NAMES, 0))
     kept_senses: list[_KeptSense] = []
@@ -144,8 +158,8 @@ def keep_wiktionary_senses(entries: Iterable[WiktionaryEntry]) -> WiktionaryDict
         kept_senses.extend(keep_entry_senses(entry, counts))
     counts[SENSES_KEPT] = len(kept_senses)
     counts[TITLES_MERGED] = count_merged_titles(kept_senses)
-    senses, segments = number_senses(kept_senses)
-    return WiktionaryDictionary(senses, segments, counts)
+    senses, segments, titles = number_senses(kept_senses)
+    return WiktionaryDictionary(senses, segments, titles, counts)
 
 
 def keep_entry_senses(entry: WiktionaryEntry, counts: Counter[str]) -> list[_KeptSense]:
@@ -272,7 +286,7 @@ def count_merged_titles(kept_senses: Iterable[_KeptSense]) -> int:
 
 def number_senses(
     kept_senses: list[_KeptSense],
-) -> tuple[tuple[Sense, ...], tuple[Segment, ...]]:
+) -> tuple[tuple[Sense, ...], tuple[Segment, ...], tuple[SynsetTitle, ...]]:
     """Give each kept sense a synset of its own and make its segment.
 
     The senses are numbered from 1 in the order of part of speech, lemma
@@ -285,10 +299,11 @@ def number_senses(
 
     Returns
     -------
-    tuple[tuple[Sense, ...], tuple[Segment, ...]]
+    tuple[tuple[Sense, ...], tuple[Segment, ...], tuple[SynsetTitle, ...]]
         The senses, sorted by part of speech, lemma and synset, and their
-        segments, sorted by synset; the k-th sense's synset is k written
-        as eight digits, a hyphen and its part of speech.
+        segments and the titles of their entries, both sorted by synset;
+        the k-th sense's synset is k written as eight digits, a hyphen and
+        its part of speech.
     """
     dump_order = list(range(len(kept_senses)))
     dump_order.sort(
@@ -296,13 +311,16 @@ def number_senses(
     )
     senses = []
     segments = []
+    titles = []
     for number, index in enumerate(dump_order, start=1):
         kept_sense = kept_senses[index]
         synset = f"{number:08d}-{kept_sense.node.pos}"
         senses.append(Sense(kept_sense.node, synset))
         segments.append(Segment(synset, 0, kept_sense.definition))
+        titles.append(SynsetTitle(synset, kept_sense.title))
     segments.sort(key=lambda segment: segment.synset)
-    return tuple(senses), tuple(segments)
+    titles.sort(key=lambda synset_title: synset_title.synset)
+    return tuple(senses), tuple(segments), tuple(titles)
 
 
 def keep_senses_of_nodes(

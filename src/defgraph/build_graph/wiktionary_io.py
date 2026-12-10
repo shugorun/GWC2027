@@ -4,22 +4,30 @@ The dump holds one JSON object per line for every language of the English
 Wiktionary. It is read as it is, compressed, so it is never unpacked on
 disk. Only the entries of English words (lang_code "en") are kept; a line
 of another language, or one that is no entry (such as a redirect), has
-another lang_code or none.
+another lang_code or none. The page title of every sense kept is written
+to titles.tsv.
 """
 
 from __future__ import annotations
 
 import gzip
 import json
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 
-from defgraph.build_graph.wiktionary import WiktionaryEntry, WiktionarySense
+from defgraph.build_graph.wiktionary import (
+    SynsetTitle,
+    WiktionaryEntry,
+    WiktionarySense,
+)
+from defgraph.common.file_io import write_tsv
 
 DUMP_PATH = Path("wkt") / "raw-wiktextract-data.jsonl.gz"
 ENGLISH_CODE = "en"
 FORM_OF_TAG = "form-of"
 ALT_OF_TAG = "alt-of"
+TITLES_FILE = "titles.tsv"
+TITLES_HEADER = ("synset", "title")
 
 
 def get_dump_path(raw_dir: Path) -> Path:
@@ -163,3 +171,25 @@ def read_strings(value: object, place: str) -> tuple[str, ...]:
             raise ValueError(message)
         strings.append(item)
     return tuple(strings)
+
+
+def write_titles(out_dir: Path, titles: Iterable[SynsetTitle]) -> None:
+    """Write titles.tsv: the page title of every synset, sorted by synset.
+
+    Its columns are synset and title, the entry's title as the dump writes
+    it (wiktextract's "word"). The page is
+    https://en.wiktionary.org/wiki/<title>, with "_" for each space; its
+    history lists the authors of the definition.
+
+    Parameters
+    ----------
+    out_dir
+        The folder of the counts of reading the dump. It must exist.
+    titles
+        The title of each synset of wkt/all.
+    """
+    rows = []
+    for synset_title in titles:
+        rows.append([synset_title.synset, synset_title.title])
+    rows.sort()
+    write_tsv(out_dir / TITLES_FILE, TITLES_HEADER, rows)

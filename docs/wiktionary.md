@@ -95,6 +95,14 @@ Wiktionary has no synsets, so each sense kept gets one of its own
 dump order and numbered from 1; the k-th is named `<k>-<pos>`, with k
 written as eight digits (`00000042-n`).
 
+Beside its synset, each sense keeps the title of its entry, as the dump
+writes it, in `data/results/build_graph/wkt/titles.tsv`. A lemma is
+lowercased and loses its accents (`Paris` and `paris` are two pages but
+one lemma), so only the title names the page the definition comes from,
+https://en.wiktionary.org/wiki/<title> with `_` for each space. The
+history of that page lists the authors of the definition, whom the
+license of Wiktionary (CC BY-SA) asks a reuser to credit.
+
 ## 6. Analysis and mentions
 
 The definitions are English, so they are analyzed and matched exactly as
@@ -155,11 +163,13 @@ segments and mentions follow from `wkt/all` (graph format §1). All six
 graphs are checked (`check_wiktionary_graphs`: graph-1 to graph-7,
 across-1 to across-4 and across-8) before any is written.
 
-The counts go to `data/results/build_graph/`:
+The counts and the titles go to `data/results/build_graph/`:
 
 - `wkt/<sense selection>/<L0 or L1>/`: `counts.tsv`, `fallbacks.tsv` and
   `unmatched.tsv` of each graph, as for PWN (docs/preprocessing.md §7);
 - `wkt/counts.tsv`: the counts of reading the dump: entries and senses
   read and kept, the senses dropped by each reason of §2 and §3 (by part
   of speech for the first), the definitions changed by each rule of §4,
-  and the titles spelled like another title.
+  and the titles spelled like another title;
+- `wkt/titles.tsv`: the page title of every synset (§5), with the columns
+  synset and title, one row per synset, sorted by synset.

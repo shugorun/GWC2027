@@ -10,8 +10,9 @@ and pwn/shared, read from the processed folder (docs/graph_format.md §1).
 Every graph is checked before any is written. Each graph folder then gets
 its five files, the run record and, last, its manifest. The counts of each
 graph go to <results dir>/build_graph/<graph>/, and the counts of reading
-the dump to <results dir>/build_graph/wkt/, each with a run record that
-lists the SHA-256 of every input.
+the dump and the page title of every sense (titles.tsv) to
+<results dir>/build_graph/wkt/, each with a run record that lists the
+SHA-256 of every input.
 
 Example:
     uv run python scripts/graphs/03_build_wiktionary_graphs.py
@@ -43,7 +44,11 @@ from defgraph.build_graph.wiktionary import (
     keep_senses_of_nodes,
     keep_wiktionary_senses,
 )
-from defgraph.build_graph.wiktionary_io import get_dump_path, read_english_entries
+from defgraph.build_graph.wiktionary_io import (
+    get_dump_path,
+    read_english_entries,
+    write_titles,
+)
 from defgraph.build_graph.wndb import FILE_WORDS, read_exception_lists
 from defgraph.common.file_io import remove_partial_files
 from defgraph.common.run_record import (
@@ -312,6 +317,7 @@ def main() -> None:
     remove_old_outputs(args)
     reading_dir = get_reading_dir(args.results_dir)
     write_counts(reading_dir, dictionary.counts)
+    write_titles(reading_dir, dictionary.titles)
     write_run_record(reading_dir, vars(args), started_at, sha256_by_path)
     record_names: dict[GraphId, str] = {}
     record_values = (started_at, sha256_by_path)

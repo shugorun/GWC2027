@@ -127,6 +127,23 @@ def test_the_counts_of_reading_the_dump_are_written(tmp_path):
     assert (reading_dir / "build_wiktionary_graphs.run.json").exists()
 
 
+def test_the_page_title_of_every_sense_is_written(tmp_path):
+    run_wiktionary_build(tmp_path)
+    reading_dir = tmp_path / "results" / "build_graph" / "wkt"
+    # By hand, from the table of tiny_wiktionary.py: each synset gets the
+    # title of its entry as the dump writes it, so the page of hot_dog is
+    # "hot dog", with a space.
+    assert read_rows(reading_dir / "titles.tsv") == [
+        "synset\ttitle",
+        "00000001-n\tanimal",
+        "00000002-n\tdog",
+        "00000003-n\tdog",
+        "00000004-n\thot dog",
+        "00000005-n\tpuppy",
+        "00000006-v\tbark",
+    ]
+
+
 def test_a_wiktionary_selection_counts_the_mentions_it_drops(tmp_path):
     run_wiktionary_build(tmp_path)
     results_dir = tmp_path / "results" / "build_graph" / "wkt"

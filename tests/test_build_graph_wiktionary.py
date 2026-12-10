@@ -24,6 +24,7 @@ from defgraph.build_graph.wiktionary import (
     SPACES_PUT,
     TITLE_DROPPED,
     TITLES_MERGED,
+    SynsetTitle,
     WiktionaryEntry,
     WiktionarySense,
     clean_definition,
@@ -78,6 +79,19 @@ def test_the_senses_kept_are_numbered_by_part_of_speech_lemma_and_dump_order():
         Segment("00000003-n", 0, "An animal that barks."),
         Segment("00000004-n", 0, "A hot dog."),
         Segment("00000005-v", 0, "To make the sound of a dog."),
+    )
+
+
+def test_each_synset_keeps_the_title_of_its_entry_not_its_lemma():
+    # By hand, in the order of the synsets above: Café and cafe share the
+    # lemma cafe, but each synset keeps the title of its own entry.
+    dictionary = keep_wiktionary_senses(ENTRIES)
+    assert dictionary.titles == (
+        SynsetTitle("00000001-n", "Café"),
+        SynsetTitle("00000002-n", "cafe"),
+        SynsetTitle("00000003-n", "dog"),
+        SynsetTitle("00000004-n", "dog"),
+        SynsetTitle("00000005-v", "bark"),
     )
 
 
