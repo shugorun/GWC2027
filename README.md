@@ -1,7 +1,9 @@
 # Grounding Structure across Wordnets and Dictionaries
 
 Code for the paper *A Preservation Index for Comparing Grounding Structure
-across Wordnets and Dictionaries* by Shugo Kawasaki and Kanako Komiya.
+across Wordnets and Dictionaries* by Shugo Kawasaki and Kanako Komiya, in
+the Proceedings of the 14th Global Wordnet Conference (GWC 2027,
+Amsterdam).
 
 The code builds the dictionary graphs of the Princeton WordNet 3.0 (PWN),
 the Japanese WordNet 1.1 (JWN) and the English Wiktionary, estimates the

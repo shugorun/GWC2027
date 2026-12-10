@@ -1,7 +1,7 @@
-# How to cite this code. GitHub shows it as "Cite this repository".
-# When the paper is out, add it under preferred-citation.
+# How to cite this code. GitHub shows it as "Cite this repository", and
+# offers the paper under preferred-citation as the reference to use.
 cff-version: 1.2.0
-message: "If you use this code, please cite it as below."
+message: "If you use this code or its data, please cite the paper below."
 type: software
 title: "Code for A Preservation Index for Comparing Grounding Structure across Wordnets and Dictionaries"
 abstract: >-
@@ -15,3 +15,19 @@ authors:
 version: 1.0.0
 license: MIT
 repository-code: "https://github.com/shugorun/GWC2027"
+preferred-citation:
+  type: conference-paper
+  title: "A Preservation Index for Comparing Grounding Structure across Wordnets and Dictionaries"
+  authors:
+    - family-names: Kawasaki
+      given-names: Shugo
+    - family-names: Komiya
+      given-names: Kanako
+  collection-title: "Proceedings of the 14th Global Wordnet Conference"
+  conference:
+    name: "14th Global Wordnet Conference (GWC 2027)"
+    city: Amsterdam
+    country: NL
+    date-start: 2027-02-01
+    date-end: 2027-02-04
+  year: 2027
