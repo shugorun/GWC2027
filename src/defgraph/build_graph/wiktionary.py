@@ -92,11 +92,19 @@ class WiktionarySense:
 
 @dataclass(frozen=True, slots=True)
 class WiktionaryEntry:
-    """One English entry of the dump: a title with one part of speech."""
+    """One English entry of the dump: a title with one part of speech.
+
+    `title` is the word the entry is about, from which its lemma is made.
+    `page_title` is the title of the page the entry is on, which differs
+    from the word only for a word that Wiktionary cannot use as a page
+    title: its page lies under "Unsupported titles/" (C# is on
+    "Unsupported titles/C`num`").
+    """
 
     title: str
     wiktionary_pos: str
     senses: tuple[WiktionarySense, ...]
+    page_title: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,11 +136,12 @@ class WiktionaryDictionary:
 
 @dataclass(frozen=True, slots=True)
 class _KeptSense:
-    """A sense kept, before it is numbered: its node, definition and title."""
+    """A sense kept, before it is numbered: its node, definition and titles."""
 
     node: Node
     definition: str
     title: str
+    page_title: str
 
 
 def keep_wiktionary_senses(entries: Iterable[WiktionaryEntry]) -> WiktionaryDictionary:
@@ -196,7 +205,8 @@ def keep_entry_senses(entry: WiktionaryEntry, counts: Counter[str]) -> list[_Kep
         if not definition:
             counts[NO_DEFINITION_DROPPED] += 1
             continue
-        kept_senses.append(_KeptSense(Node(lemma, pos), definition, entry.title))
+        node = Node(lemma, pos)
+        kept_senses.append(_KeptSense(node, definition, entry.title, entry.page_title))
     return kept_senses
 
 
@@ -301,7 +311,7 @@ def number_senses(
     -------
     tuple[tuple[Sense, ...], tuple[Segment, ...], tuple[SynsetTitle, ...]]
         The senses, sorted by part of speech, lemma and synset, and their
-        segments and the titles of their entries, both sorted by synset;
+        segments and the page titles of their entries, both sorted by synset;
         the k-th sense's synset is k written as eight digits, a hyphen and
         its part of speech.
     """
@@ -317,7 +327,7 @@ def number_senses(
         synset = f"{number:08d}-{kept_sense.node.pos}"
         senses.append(Sense(kept_sense.node, synset))
         segments.append(Segment(synset, 0, kept_sense.definition))
-        titles.append(SynsetTitle(synset, kept_sense.title))
+        titles.append(SynsetTitle(synset, kept_sense.page_title))
     segments.sort(key=lambda segment: segment.synset)
     titles.sort(key=lambda synset_title: synset_title.synset)
     return tuple(senses), tuple(segments), tuple(titles)

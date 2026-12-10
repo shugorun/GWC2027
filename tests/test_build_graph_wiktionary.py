@@ -38,23 +38,24 @@ def sense(*definitions, is_form_of=False, is_alt_of=False):
     return WiktionarySense(definitions, is_form_of=is_form_of, is_alt_of=is_alt_of)
 
 
+def entry(title, wiktionary_pos, *senses):
+    """Make an entry on the page that its own word names, as almost all are."""
+    return WiktionaryEntry(title, wiktionary_pos, senses, page_title=title)
+
+
 ENTRIES = (
-    WiktionaryEntry(
-        "dog",
-        "noun",
-        (sense("An animal that barks."), sense("A food.", 'A "hot dog".')),
+    entry(
+        "dog", "noun", sense("An animal that barks."), sense("A food.", 'A "hot dog".')
     ),
-    WiktionaryEntry("dogs", "noun", (sense("plural of dog", is_form_of=True),)),
-    WiktionaryEntry("Café", "noun", (sense("A small restaurant.\t"),)),
-    WiktionaryEntry("cafe", "noun", (sense("A coffee shop."),)),
-    WiktionaryEntry(
-        "colour", "noun", (sense("Alternative form of color", is_alt_of=True),)
-    ),
-    WiktionaryEntry("of", "prep", (sense("From."), sense("About."))),
-    WiktionaryEntry("bark", "verb", (sense("To make the sound of a dog."),)),
-    WiktionaryEntry("x", "noun", (sense(),)),
-    WiktionaryEntry("a\tb", "noun", (sense("A title with a tab."),)),
-    WiktionaryEntry("quote", "noun", (sense('"'),)),
+    entry("dogs", "noun", sense("plural of dog", is_form_of=True)),
+    entry("Café", "noun", sense("A small restaurant.\t")),
+    entry("cafe", "noun", sense("A coffee shop.")),
+    entry("colour", "noun", sense("Alternative form of color", is_alt_of=True)),
+    entry("of", "prep", sense("From."), sense("About.")),
+    entry("bark", "verb", sense("To make the sound of a dog.")),
+    entry("x", "noun", sense()),
+    entry("a\tb", "noun", sense("A title with a tab.")),
+    entry("quote", "noun", sense('"')),
 )
 
 
@@ -95,6 +96,31 @@ def test_each_synset_keeps_the_title_of_its_entry_not_its_lemma():
     )
 
 
+def test_a_synset_keeps_the_title_of_its_page_and_its_lemma_comes_from_the_word():
+    # By hand: C# is on the page "Unsupported titles/C`num`", and the dump
+    # writes its word as C`num`. The lemma is the word lowercased, c`num`,
+    # which sorts before dog, so its synset is 00000001-n; dog's page is
+    # named by its word.
+    entries = [
+        WiktionaryEntry(
+            "C`num`",
+            "name",
+            (sense("A programming language."),),
+            page_title="Unsupported titles/C`num`",
+        ),
+        entry("dog", "noun", sense("An animal.")),
+    ]
+    dictionary = keep_wiktionary_senses(entries)
+    assert dictionary.senses == (
+        Sense(Node("c`num`", "n"), "00000001-n"),
+        Sense(Node("dog", "n"), "00000002-n"),
+    )
+    assert dictionary.titles == (
+        SynsetTitle("00000001-n", "Unsupported titles/C`num`"),
+        SynsetTitle("00000002-n", "dog"),
+    )
+
+
 def test_every_sense_read_is_kept_or_dropped_once_and_changes_are_counted():
     # By hand: 10 entries; senses 2+1+1+1+1+2+1+1+1+1 = 12 = 5 kept +
     # form-of 1 (dogs) + alt-of 1 (colour) + prep 2 (of) + no definition 2
@@ -123,8 +149,8 @@ def test_every_sense_read_is_kept_or_dropped_once_and_changes_are_counted():
 
 def test_a_proper_noun_is_a_noun_and_a_phrase_is_dropped():
     entries = [
-        WiktionaryEntry("Paris", "name", (sense("The capital of France."),)),
-        WiktionaryEntry("by the way", "phrase", (sense("Incidentally."),)),
+        entry("Paris", "name", sense("The capital of France.")),
+        entry("by the way", "phrase", sense("Incidentally.")),
     ]
     dictionary = keep_wiktionary_senses(entries)
     assert dictionary.senses == (Sense(Node("paris", "n"), "00000001-n"),)
@@ -188,18 +214,29 @@ def test_the_reader_keeps_english_entries_and_reads_their_marks(tmp_path):
                 "pos": "noun",
                 "senses": [{"tags": ["no-gloss"]}],
             },
+            {
+                "word": "C`num`",
+                "original_title": "Unsupported titles/C`num`",
+                "lang_code": "en",
+                "pos": "name",
+                "senses": [{"glosses": ["A programming language."]}],
+            },
         ],
     )
     # By hand: the French entry and the redirect are no English entries; a
-    # form-of sense is marked by its tag, an alt-of sense by its list.
+    # form-of sense is marked by its tag, an alt-of sense by its list. An
+    # entry without original_title is on the page its word names; C`num`
+    # is on the page original_title names.
     assert list(read_english_entries(path)) == [
+        entry("dog", "noun", sense("An animal."), sense("dogs", is_form_of=True)),
+        entry("colour", "noun", sense("Alternative form of color", is_alt_of=True)),
+        entry("x", "noun", sense()),
         WiktionaryEntry(
-            "dog", "noun", (sense("An animal."), sense("dogs", is_form_of=True))
+            "C`num`",
+            "name",
+            (sense("A programming language."),),
+            page_title="Unsupported titles/C`num`",
         ),
-        WiktionaryEntry(
-            "colour", "noun", (sense("Alternative form of color", is_alt_of=True),)
-        ),
-        WiktionaryEntry("x", "noun", (sense(),)),
     ]
 
 
@@ -209,6 +246,16 @@ def test_the_reader_keeps_english_entries_and_reads_their_marks(tmp_path):
         ({"lang_code": "en", "pos": "noun", "senses": []}, "without its word"),
         ({"word": "dog", "lang_code": "en", "senses": []}, "without its word"),
         ({"word": "dog", "lang_code": "en", "pos": "noun"}, "without a list of senses"),
+        (
+            {
+                "word": "dog",
+                "original_title": ["dog"],
+                "lang_code": "en",
+                "pos": "noun",
+                "senses": [],
+            },
+            "original_title is not a string",
+        ),
         (
             {"word": "dog", "lang_code": "en", "pos": "noun", "senses": [1]},
             "not a JSON",

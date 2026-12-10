@@ -89,13 +89,15 @@ def parse_entry(record: dict[str, object], place: str) -> WiktionaryEntry:
     Returns
     -------
     WiktionaryEntry
-        Its title (wiktextract's "word"), part of speech and senses.
+        Its title (wiktextract's "word"), part of speech, senses and page
+        title (wiktextract's "original_title", which it writes only when
+        the page title is not the word).
 
     Raises
     ------
     ValueError
-        If the word or the part of speech is not a string, or the senses
-        are not a list of JSON objects.
+        If the word, the part of speech or the original title is not a
+        string, or the senses are not a list of JSON objects.
     """
     title = record.get("word")
     wiktionary_pos = record.get("pos")
@@ -112,7 +114,11 @@ def parse_entry(record: dict[str, object], place: str) -> WiktionaryEntry:
             message = f"{place}: a sense that is not a JSON object"
             raise ValueError(message)
         senses.append(parse_sense(sense_record, place))
-    return WiktionaryEntry(title, wiktionary_pos, tuple(senses))
+    page_title = record.get("original_title", title)
+    if not isinstance(page_title, str):
+        message = f"{place}: an English entry whose original_title is not a string"
+        raise ValueError(message)
+    return WiktionaryEntry(title, wiktionary_pos, tuple(senses), page_title)
 
 
 def parse_sense(record: dict[str, object], place: str) -> WiktionarySense:
@@ -176,11 +182,11 @@ def read_strings(value: object, place: str) -> tuple[str, ...]:
 def write_titles(out_dir: Path, titles: Iterable[SynsetTitle]) -> None:
     """Write titles.tsv: the page title of every synset, sorted by synset.
 
-    Its columns are synset and title, the entry's title as the dump writes
-    it (wiktextract's "word"). The page is
+    Its columns are synset and title, the title of the page of the
+    synset's entry (WiktionaryEntry.page_title). The page is
     https://en.wiktionary.org/wiki/<title>, with "_" for each space and
-    the other characters that a URL reserves percent-encoded ("?" as
-    "%3F", "%" as "%25"); its history lists the authors of the definition.
+    percent-encoded as in the path of a URL ("?" as "%3F", "%" as "%25");
+    its history lists the authors of the definition.
 
     Parameters
     ----------

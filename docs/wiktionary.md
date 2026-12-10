@@ -95,14 +95,18 @@ Wiktionary has no synsets, so each sense kept gets one of its own
 dump order and numbered from 1; the k-th is named `<k>-<pos>`, with k
 written as eight digits (`00000042-n`).
 
-Beside its synset, each sense keeps the title of its entry, as the dump
-writes it, in `data/results/build_graph/wkt/titles.tsv`. A lemma is
-lowercased and loses its accents (`Paris` and `paris` are two pages but
-one lemma), so only the title names the page the definition comes from,
-https://en.wiktionary.org/wiki/<title> with `_` for each space and the
-other characters that a URL reserves percent-encoded (`?` as `%3F`, `%`
-as `%25`). The history of that page lists the authors of the definition, whom the
-license of Wiktionary (CC BY-SA) asks a reuser to credit.
+Beside its synset, each sense keeps the title of the page of its entry
+in `data/results/build_graph/wkt/titles.tsv`. A lemma is lowercased and
+loses its accents (`Paris` and `paris` are two pages but one lemma), so
+only the title names the page the definition comes from,
+https://en.wiktionary.org/wiki/<title> with `_` for each space and
+percent-encoded as in the path of a URL (`?` as `%3F`, `%` as `%25`).
+The history of that page lists the authors of the definition, whom the
+license of Wiktionary (CC BY-SA) asks a reuser to credit. The title is
+the word of the entry, except for a word that Wiktionary cannot use as a
+page title: its page lies under `Unsupported titles/`, and the dump
+gives that title as `original_title` (C# is on
+``Unsupported titles/C`num` ``).
 
 ## 6. Analysis and mentions
 
