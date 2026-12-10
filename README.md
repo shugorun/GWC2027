@@ -44,8 +44,8 @@ The code is in `src/defgraph/`, and the tests are in `tests/`.
 ## Data
 
 The files that the scripts made for the paper are published on Zenodo,
-https://doi.org/ZENODO_DOI, under CC BY-SA 4.0; the parts derived from PWN
-and JWN also stay under their own licenses.
+https://doi.org/10.5281/zenodo.25041774, under CC BY-SA 4.0; the parts
+derived from PWN and JWN also stay under their own licenses.
 
 | Archive | Contents |
 |---|---|
